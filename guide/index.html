@@ -111,18 +111,18 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-06 de l'application · guide mis à jour le 26/11/2026</p>
+  <p>Pour la version 2026-07 de l'application · guide mis à jour le 04/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
 <h2 id="presentation">1. Présentation</h2>
 
-<p><strong>Décaisse</strong> projette, année par année, les revenus de votre retraite :
+<p><strong>Décaisse</strong> projette, année par année, les revenus bruts de votre retraite :
 rentes d'employeur, Régime de rentes du Québec (RRQ), Sécurité de la vieillesse (PSV), retraits de vos REER/FERR et CELI,
 et les <strong>impôts fédéral et du Québec</strong> qui en découlent.</p>
 
 <p>Son point fort : il <strong>cherche le meilleur rythme de retrait de vos REER/FERR</strong> sur toute la période,
-pour payer le moins d'impôt possible tout en vous assurant le revenu visé. Il permet aussi de comparer
+pour payer le moins d'impôt possible tout en vous assurant le revenu net visé. Il permet aussi de comparer
 plusieurs choix : date de départ, âge de début de la RRQ ou de la PSV.</p>
 
 <h3>Avertissement</h3>
@@ -250,13 +250,20 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
   <li>Le relevé ou l'estimation de votre <strong>régime de retraite d'employeur</strong> (rente mensuelle, rente temporaire, indexation).</li>
 </ul></div>
 
-<h3>Horizon et objectif de revenu</h3>
-<figure class="moyenne"><img src="images/f-horizon.png" alt="Section Horizon et objectif de revenu"></figure>
+<h3>Horizon et objectif de revenu net</h3>
+<figure class="moyenne"><img src="images/f-horizon.png" alt="Section Horizon et objectif de revenu net"></figure>
 <ul>
   <li><strong>Première et dernière année du plan</strong> : la période projetée (par exemple jusqu'à vos 90 ou 95 ans).</li>
-  <li><strong>Revenu net actuel</strong> : ce que vous (le couple) recevez aujourd'hui après impôts, en un an. C'est la référence du niveau de vie visé.</li>
-  <li><strong>Cible</strong> : le pourcentage de ce revenu visé à la retraite (souvent 70 à 85 %). La <strong>fourchette basse et haute</strong>
-    laisse de la souplesse à l'optimisation : le revenu de chaque année reste entre les deux.</li>
+  <li><strong>Objectif de revenu net exprimé</strong> : en pourcentage de votre revenu net actuel, ou directement en montant annuel visé.</li>
+  <li><strong>En % du revenu net actuel</strong> :
+    <ul>
+      <li><strong>Revenu net actuel</strong> : ce que vous (le couple) recevez aujourd'hui après impôts, en un an. C'est la référence du niveau de vie visé.</li>
+      <li><strong>Cible</strong> : le pourcentage de ce revenu net visé à la retraite (souvent 70 à 85 %).</li>
+    </ul></li>
+  <li><strong>En montant annuel visé</strong> : le <strong>revenu net annuel visé</strong> (après impôts, en dollars de 2026, indexé chaque année).
+    Le revenu net actuel n'est alors pas demandé, et la fourchette s'exprime en pourcentage de ce montant (par exemple 95 % à 105 %).</li>
+  <li>La <strong>fourchette basse et haute</strong> laisse de la souplesse à l'optimisation : le revenu net disponible de chaque année reste entre les deux.
+    Les années sous la fourchette basse sont signalées.</li>
 </ul>
 
 <h3>Personnes</h3>
@@ -274,25 +281,64 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
   <li><strong>Date de retraite</strong> : le premier mois sans salaire.</li>
   <li><strong>Salaire versé l'année du départ</strong> : laissez vide pour un calcul au prorata des mois travaillés.</li>
   <li><strong>Mois cotisés à la RRQ jusqu'au départ</strong> : laissez vide, l'application les calcule.</li>
-  <li><strong>Rente d'un régime de retraite d'employeur</strong> : cochez <em>Oui</em> si vous en avez une, puis indiquez le <strong>début</strong>,
-    l'éventuelle <strong>rente temporaire</strong> (prestation de raccordement versée jusqu'à 65 ans, par exemple), la <strong>rente normale</strong>
-    mensuelle et son <strong>indexation</strong> (taux, année de début, durée).</li>
+  <li><strong>Rente d'un régime de retraite d'employeur</strong> : cochez <em>Oui</em> si vous en avez une, puis indiquez :
+    <ul>
+      <li>le <strong>début</strong> de la rente (pour une personne <em>déjà retraitée</em>, laissez vide si elle est déjà versée) ;</li>
+      <li>s'il y a une période temporaire (prestation de raccordement versée jusqu'à 65 ans, par exemple) : le <strong>montant mensuel total</strong>
+        versé pendant cette période (pont compris) et son <strong>dernier mois</strong> ;</li>
+      <li>la <strong>rente normale</strong> mensuelle, versée après la période temporaire (ou dès le début s'il n'y en a pas), et son
+        <strong>indexation</strong> (taux, année de début, durée).</li>
+    </ul>
+    Deux exemples pour une personne déjà retraitée :
+    <ul>
+      <li>elle touche 2 000 $ par mois, qui passeront à 1 500 $ en janvier 2029 : début vide, montant pendant la période temporaire
+        <strong>2 000</strong>, dernier mois <strong>décembre 2028</strong>, rente normale <strong>1 500</strong> ;</li>
+      <li>elle touche 3 000 $ par mois, sans changement prévu : début vide, montant temporaire <strong>0</strong>, dernier mois vide,
+        rente normale <strong>3 000</strong>.</li>
+    </ul></li>
 </ul>
 
-<h3>Salaire et revenu d'entreprise</h3>
-<figure class="moyenne"><img src="images/f-salaire.png" alt="Section Salaire et revenu d'entreprise"></figure>
+<h3>Salaire et bénéfice d'entreprise</h3>
+<figure class="moyenne"><img src="images/f-salaire.png" alt="Section Salaire et bénéfice d'entreprise"></figure>
 <ul>
-  <li><strong>Salaire brut annuel</strong> jusqu'au départ.</li>
-  <li><strong>Bénéfice net d'entreprise</strong> (travail autonome, par exemple) et l'année où il commence ; laissez 0 si vous n'en avez pas.</li>
+  <li>Deux tiroirs, <em>Salaire</em> et <em>Bénéfice d'entreprise</em>, ouverts d'office si un montant y est saisi.</li>
+  <li><strong>Salaire brut annuel actuel</strong>, versé jusqu'au départ.</li>
+  <li><strong>Salaire brut annuel après le départ</strong> : si vous gardez ou reprenez un emploi salarié après la retraite, souvent
+    à temps partiel (par exemple en attendant la RRQ ou la PSV). Indiquez le montant annuel, le premier mois (vide = dès le départ, ou dès
+    le début du plan si la personne est déjà retraitée) et le dernier mois (vide = jusqu'à la fin du plan). Il est calculé au prorata des mois travaillés, indexé, et imposé comme un salaire
+    (cotisations RRQ, AE et RQAP comprises). Exemple : 18 000 $ par an de janvier 2028 à décembre 2030.</li>
+  <li><strong>Bénéfice net d'entreprise</strong>, avant impôt, avec son premier mois (vide = dès le début du plan) et son dernier mois
+    (vide = jusqu'à la fin du plan) ; laissez 0 si vous n'en avez pas. Il est calculé au prorata des mois et indexé.
+    C'est ce que rapporte un travail à votre compte, une fois déduites les dépenses engagées pour le gagner. Exemples :
+    travailleur autonome, consultant ou pigiste, entreprise individuelle (commerce, services, métier). Pour un travailleur
+    autonome, c'est le bénéfice net déclaré chaque année dans la déclaration de revenus.</li>
 </ul>
 
 <h3>REER / FERR et CELI</h3>
 <figure class="moyenne"><img src="images/f-reer.png" alt="Section REER / FERR et CELI"></figure>
 <ul>
-  <li><strong>REER au 31 décembre</strong> de l'année précédant le plan, et la <strong>cotisation annuelle</strong> jusqu'au départ.</li>
+  <li><strong>Solde REER ou FERR au 31 décembre</strong> de l'année précédant le plan, et la <strong>cotisation annuelle</strong> jusqu'au départ.</li>
   <li><strong>Conversion en FERR</strong> : l'année de conversion ; vide = l'année de vos 65 ans (la loi l'impose au plus tard à 71 ans).
     Après la conversion, le retrait minimum légal est appliqué chaque année.</li>
+  <li><strong>Vous décaissez déjà votre FERR ?</strong> Indiquez le solde du FERR au 31 décembre, une cotisation de 0 et l'année où
+    le REER a été converti, même passée (par exemple 2024). Le retrait minimum s'applique dès la première année du plan, et
+    l'optimisation peut retirer davantage si cela réduit l'impôt. Pour imposer le montant que vous retirez réellement, utilisez
+    <em>Retraits FERR imposés</em> (ci-dessous). Attention : laissé vide, le champ Conversion suppose une
+    conversion à 65 ans.</li>
   <li><strong>Retraits REER permis avant la conversion</strong> : cochez pour laisser l'optimiseur retirer du REER avant le FERR.</li>
+  <li><strong>Retraits FERR imposés</strong>, pour chaque personne (par exemple <code>2027: 24000; 2028: 24000</code>). Vous fixez
+    le montant retiré du REER/FERR de cette personne pour les années indiquées ; son retrait des autres années, et celui de
+    l'autre personne, restent optimisés en tenant compte des vôtres.
+    <ul>
+      <li>Les montants sont en <strong>dollars de l'année</strong> (pas en dollars de 2026).</li>
+      <li>Le minimum obligatoire du FERR et le solde disponible restent respectés.</li>
+      <li>Utile pour reprendre les retraits que vous faites déjà, ou pour <strong>étaler</strong> un gros retrait proposé une
+        seule année : l'impôt est plus régulier et vous évitez des acomptes provisionnels, souvent pour un coût faible sur
+        l'épargne finale. Comparez les deux résultats pour le mesurer.</li>
+      <li>Dans le tableau annuel, la cellule « Retrait REER/FERR » fixe plutôt le total du couple pour une année, réparti
+        automatiquement ; avec l'option « Retraits REER/FERR modifiables par personne », le retrait d'une personne
+        saisi dans le tableau remplace, pour cette année, le montant indiqué ici.</li>
+    </ul></li>
   <li><strong>CELI au 31 décembre</strong>.</li>
 </ul>
 
@@ -322,7 +368,7 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <h3>CELI et surplus</h3>
 <figure class="moyenne"><img src="images/f-celi.png" alt="Section CELI et surplus"></figure>
 <ul>
-  <li><strong>Placer les surplus au CELI</strong> : les années où vos revenus dépassent la cible, le surplus est placé au CELI
+  <li><strong>Placer les surplus au CELI</strong> : les années où vos revenus nets dépassent la cible, le surplus est placé au CELI
     (dans la limite des droits), puis dans un compte non enregistré.</li>
   <li><strong>Droits CELI inutilisés</strong> au 1<sup>er</sup> janvier de la première année, et les <strong>nouveaux droits</strong> annuels par personne.</li>
   <li><strong>Personnes cotisant au CELI</strong> : 1 ou 2.</li>
@@ -332,14 +378,14 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <figure class="moyenne"><img src="images/f-economie.png" alt="Section Hypothèses économiques"></figure>
 <ul>
   <li><strong>Rendement</strong> annuel moyen de vos placements, <em>après frais</em>. Restez prudent : un écart d'un point change beaucoup le résultat sur 30 ans.</li>
-  <li><strong>Inflation</strong> : sert à indexer les rentes, les seuils fiscaux et votre revenu cible (2 % est la cible de la Banque du Canada).</li>
+  <li><strong>Inflation</strong> : sert à indexer les rentes, les seuils fiscaux et votre revenu net cible (2 % est la cible de la Banque du Canada).</li>
 </ul>
 
 <h3>Optimisation et options de calcul</h3>
 <figure class="moyenne"><img src="images/f-optimisation.png" alt="Section Optimisation et options de calcul"></figure>
 <p>Ces réglages ne changent pas vos revenus : ils disent au programme comment juger un plan, et ce qu'il doit imposer
   ou calculer. L'optimisation choisit, pour chaque année, combien retirer du REER/FERR afin d'obtenir la
-  <strong>plus grande épargne finale nette d'impôt</strong> (en dollars de 2026), tout en vous assurant le revenu visé.</p>
+  <strong>plus grande épargne finale nette d'impôt</strong> (en dollars de 2026), tout en vous assurant le revenu net visé.</p>
 <ul>
   <li><strong>Impôt latent sur le FERR restant en fin de plan</strong> (30 % par défaut). Le FERR n'a jamais été imposé :
     un solde de 300 000 $ à la fin du plan ne vaut pas 300 000 $, car il sera imposé un jour (au plus tard au décès du
@@ -355,21 +401,11 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
       <li>Conseil : essayez 25 %, 30 % et 40 %. Si le plan change peu, votre stratégie est solide ; s'il change beaucoup,
         parlez-en avec votre planificateur (le taux réel dépend de votre succession et de l'ordre des décès).</li>
     </ul></li>
-  <li><strong>Impôt sur les rendements hors CELI</strong> (30 % par défaut). Quand vos revenus dépassent vos besoins et
+  <li><strong>Impôt sur les rendements hors CELI</strong> (30 % par défaut). Quand vos revenus nets dépassent vos besoins et
     que vos droits CELI sont épuisés, le surplus va dans un compte non enregistré (colonne « Placé non enr. »). Ses
     rendements sont imposés chaque année à ce taux simplifié : à 5 % de rendement, il croît d'environ 3,5 % par an.
     Ce réglage change peu les décisions ; une valeur plus basse (20 à 25 %) se défend si ces placements rapportent
     surtout des gains en capital ou des dividendes canadiens.</li>
-  <li><strong>Retraits FERR imposés</strong> (par exemple <code>2031: 40000; 2032: 35000</code>). Vous remplacez le choix
-    du programme pour les années indiquées ; les autres années restent optimisées en tenant compte des vôtres.
-    <ul>
-      <li>Les montants sont en <strong>dollars de l'année</strong> (pas en dollars de 2026).</li>
-      <li>Le minimum obligatoire du FERR et le solde disponible restent respectés.</li>
-      <li>Utile pour <strong>étaler</strong> un gros retrait proposé une seule année : l'impôt est plus régulier et vous
-        évitez des acomptes provisionnels, souvent pour un coût faible sur l'épargne finale. Comparez les deux
-        résultats pour le mesurer.</li>
-      <li>Vous pouvez aussi modifier directement la cellule « Retrait REER/FERR » du tableau annuel.</li>
-    </ul></li>
   <li><strong>Calculer les cotisations RRQ, AE et RQAP sur les salaires</strong> : laissez coché. Les retenues réelles
     sur la paie sont déduites des salaires, avec leur effet sur l'impôt (crédit ou déduction). Cela ne joue que les
     années où il y a un salaire.</li>
@@ -383,9 +419,11 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <ul>
   <li><strong>Impôts payés</strong> sur toute la période (en dollars courants, et ramenés en dollars de 2026).</li>
   <li><strong>Épargne restante</strong> à la fin du plan : CELI, compte non enregistré et FERR.</li>
-  <li><strong>Revenu disponible</strong> moyen, en pourcentage de votre revenu actuel.</li>
+  <li><strong>Revenu net disponible</strong> moyen, en pourcentage de votre revenu net actuel (ou du montant net visé, si l'objectif est saisi en montant).</li>
   <li>L'année où le <strong>FERR</strong> et le <strong>CELI</strong> seraient épuisés.</li>
 </ul>
+
+<p>Pour limiter le défilement, les sections sous les tuiles sont des <strong>tiroirs</strong> : cliquez sur un titre (Hypothèses et méthode, Répartition des ressources, Épargne en fin d'année, Tableau annuel, Raisonnement du décaissement) pour l'ouvrir ou le refermer. L'application retient les tiroirs ouverts, même après un recalcul ou un rechargement de la page. Par défaut, seuls le graphique de répartition et le tableau annuel sont ouverts.</p>
 
 <h3>À savoir, hypothèses et méthode</h3>
 <p>L'encadré <strong>À savoir</strong> signale les points d'attention du calcul. La section <strong>Hypothèses et méthode</strong>
@@ -393,7 +431,7 @@ résume en toutes lettres ce que l'application a compris de votre saisie : véri
 <figure><img src="images/r-hypotheses.png" alt="Hypothèses et méthode"></figure>
 
 <h3>Graphiques</h3>
-<p><strong>Répartition des ressources chaque année</strong> : d'où vient votre revenu (rentes, retraits REER/FERR, CELI…). Survolez une barre pour le détail ;
+<p><strong>Répartition des ressources chaque année</strong> : comment vos revenus bruts (rentes, retraits REER/FERR, CELI…) se répartissent entre revenu net disponible, impôts et épargne réinvestie. Survolez une barre pour le détail ;
 le sélecteur affiche les montants en dollars de l'année ou en dollars de 2026.</p>
 <figure><img src="images/r-repartition.png" alt="Graphique de répartition des ressources"></figure>
 <p><strong>Épargne en fin d'année</strong> : l'évolution de vos REER/FERR, CELI et compte non enregistré.</p>
@@ -401,15 +439,28 @@ le sélecteur affiche les montants en dollars de l'année ou en dollars de 2026.
 
 <h3>Tableau annuel</h3>
 <figure><img src="images/r-tableau.png" alt="Tableau annuel"></figure>
-<p>Une ligne par année, en dollars de l'année. Les cases <em>Détail des revenus</em> et <em>Détail des impôts</em> ajoutent des colonnes.</p>
+<p>Une ligne par année, en dollars de l'année. Les cases <em>Détail des revenus bruts</em> et <em>Détail des impôts</em> ajoutent des colonnes.</p>
 <p><strong>Vous pouvez modifier certaines cellules</strong> (salaire, retraits REER/FERR et CELI, placements, soldes de fin d'année réels),
 puis cliquer sur <strong>Recalculer avec les modifications</strong>. Les cellules modifiées sont encadrées ;
-<em>Réinitialiser toutes les saisies</em> revient au calcul optimisé. Le retrait minimum du FERR reste toujours appliqué.</p>
-<p>Le bouton <strong>Détail</strong> d'une ligne ouvre la <strong>fiche de l'année</strong> : revenus, impôts, fractionnement, retraits, soldes et explications.</p>
+<em>Réinitialiser toutes les saisies</em> revient au calcul optimisé ; le bouton ↺ d'une cellule (ou la vider) annule
+cette seule saisie. Le retrait minimum du FERR reste toujours appliqué.</p>
+<ul>
+  <li>Le <strong>retrait REER/FERR</strong> saisi est le total du couple, réparti automatiquement entre les deux personnes.
+    Pour fixer le retrait d'une seule personne, cochez <em>Retraits REER/FERR modifiables par personne</em> : les colonnes
+    « dont … » deviennent modifiables et le total devient calculé ; le retrait de l'autre personne reste optimisé (minimums et soldes respectés). Pour une même année, saisir le total efface les saisies par personne, et inversement.</li>
+  <li>Les <strong>soldes de fin d'année</strong> saisis remplacent la projection (le solde REER/FERR est réparti entre les personnes au prorata). Pour recaler le plan sur vos relevés réels, mettez plutôt à jour le solde au 31 décembre de chaque personne dans le formulaire et avancez la première année du plan.</li>
+  <li>Une saisie de <strong>placement</strong> (CELI ou non enregistré) peut seulement <strong>réduire</strong> le placement calculé :
+    le montant non placé s'ajoute aux dépenses de l'année, et le placement reste limité au surplus de l'année.</li>
+  <li>Si un montant saisi ne peut être appliqué tel quel (minimum obligatoire du FERR, solde ou surplus insuffisant), la cellule
+    affiche le montant <strong>appliqué</strong> avec le signe <strong>⚠</strong> : survolez-le pour voir votre saisie et la raison.</li>
+  <li>Les saisies font partie du scénario : pensez à <strong>Enregistrer</strong>. Recharger la page revient au scénario enregistré ;
+    l'application vous demande confirmation si des modifications ne sont pas enregistrées.</li>
+</ul>
+<p>Le bouton <strong>Détail</strong> d'une ligne ouvre la <strong>fiche de l'année</strong> : revenus bruts, impôts, fractionnement, retraits, soldes et explications.</p>
 <figure class="moyenne"><img src="images/r-detail.png" alt="Fiche annuelle détaillée"><figcaption>La fiche de l'année 2030.</figcaption></figure>
 
 <h3>Raisonnement du décaissement</h3>
-<p>Pour chaque année, l'application explique d'où vient chaque revenu et <strong>pourquoi</strong> elle propose ces retraits et placements.</p>
+<p>Pour chaque année, l'application explique d'où vient chaque revenu brut et <strong>pourquoi</strong> elle propose ces retraits et placements.</p>
 <figure><img src="images/r-raisonnement.png" alt="Raisonnement du décaissement"></figure>
 
 <p>Sous les résultats, une mention rappelle que le plan est une estimation :</p>
@@ -427,8 +478,8 @@ Le nombre de variantes s'affiche à côté du bouton ; chacune prend de 5 à 20 
   <li><strong>Impôts cumulés</strong> sur toute la période, en dollars de 2026 ;</li>
   <li><strong>Épargne finale nette</strong> : ce qui reste à la fin du plan, après l'impôt latent sur le FERR, en dollars de 2026.</li>
 </ul>
-<p>À revenu égal chaque année, la variante qui laisse <strong>la plus grande épargne finale nette</strong> est la plus avantageuse ; elle est marquée « meilleure épargne ».
-Sous le tableau, une carte par variante détaille les sources de revenu (pour une année choisie ou en moyenne).</p>
+<p>À revenu net égal chaque année, la variante qui laisse <strong>la plus grande épargne finale nette</strong> est la plus avantageuse ; elle est marquée « meilleure épargne ».
+Sous le tableau, une carte par variante détaille les sources de revenu brut (pour une année choisie ou en moyenne).</p>
 <figure><img src="images/comparer-resultats.png" alt="Résultats de la comparaison"></figure>
 
 <!-- ============================================================ -->
@@ -586,7 +637,7 @@ pas de statistiques d'utilisation, pas de publicité.</p>
 
 <h3>Logiciels libres inclus</h3>
 <p>L'application est construite avec les logiciels suivants, chacun sous sa propre licence :</p>
-<div class="tableau"><table><thead><tr><th>Logiciel</th><th>Version</th><th>Licence</th></tr></thead><tbody><tr><td><a href="https://www.python.org">Python</a></td><td>3.13.9</td><td>Python Software Foundation License</td></tr><tr><td><a href="https://github.com/openfisca/openfisca-core">OpenFisca-Core</a></td><td>44.7.1</td><td>AGPL-3.0</td></tr><tr><td><a href="https://github.com/openfisca/openfisca-france">OpenFisca-France</a></td><td>176.1.2</td><td>AGPL-3.0</td></tr><tr><td><a href="https://numpy.org">NumPy</a></td><td>2.3.5</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://flask.palletsprojects.com">Flask</a></td><td>3.1.3</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://werkzeug.palletsprojects.com">Werkzeug</a></td><td>3.1.9</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://jinja.palletsprojects.com">Jinja2</a></td><td>3.1.6</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://cryptography.io">cryptography</a></td><td>50.0.2</td><td>Apache-2.0 ou BSD-3-Clause</td></tr><tr><td><a href="https://pyinstaller.org">PyInstaller</a></td><td>6.16.0</td><td>GPL-2.0 avec exception pour les programmes distribués</td></tr></tbody></table></div>
+<div class="tableau"><table><thead><tr><th>Logiciel</th><th>Version</th><th>Licence</th></tr></thead><tbody><tr><td><a href="https://www.python.org">Python</a></td><td>3.13.17</td><td>Python Software Foundation License</td></tr><tr><td><a href="https://github.com/openfisca/openfisca-core">OpenFisca-Core</a></td><td>44.7.1</td><td>AGPL-3.0</td></tr><tr><td><a href="https://github.com/openfisca/openfisca-france">OpenFisca-France</a></td><td>176.1.2</td><td>AGPL-3.0</td></tr><tr><td><a href="https://numpy.org">NumPy</a></td><td>2.3.5</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://flask.palletsprojects.com">Flask</a></td><td>3.1.3</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://werkzeug.palletsprojects.com">Werkzeug</a></td><td>3.1.9</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://jinja.palletsprojects.com">Jinja2</a></td><td>3.1.6</td><td>BSD-3-Clause</td></tr><tr><td><a href="https://cryptography.io">cryptography</a></td><td>51.0.1</td><td>Apache-2.0 ou BSD-3-Clause</td></tr><tr><td><a href="https://pyinstaller.org">PyInstaller</a></td><td>6.16.0</td><td>GPL-2.0 avec exception pour les programmes distribués</td></tr></tbody></table></div>
 
 <!-- ============================================================ -->
 <h2 id="glossaire">16. Glossaire</h2>
@@ -607,7 +658,7 @@ pas de statistiques d'utilisation, pas de publicité.</p>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-06 · guide mis à jour le 26/11/2026.</p>
+  <p>Décaisse — version 2026-07 · guide mis à jour le 04/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
