@@ -16,6 +16,8 @@
       --accent: #6aa5f0; --accent-doux: #1d2c42; --note: #2e2816; --note-bord: #b48a22;
       --alerte: #3a1f22; --alerte-bord: #d95c5c;
     }
+    body .flux-bloc { --imp: #ff7a5c; --part: #e8ac4c; --fr: #86a8ff; --non: #4fcf9f; --sortie: #c3cad6; }
+    .flux-fiche .flux-statut { color: #14181f; }   /* badges clairs en mode sombre : texte foncé */
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
@@ -64,6 +66,43 @@
     border-radius: 50%; background: #c2185b; color: #fff; font-weight: 700; font-size: .85rem; margin-right: .3rem; }
   .badge-abonnes { background: var(--vert); color: #fff; border-radius: 999px; padding: .05rem .5rem; font-size: .8rem; font-weight: 700; }
   footer { margin-top: 3rem; color: var(--doux); font-size: .9rem; border-top: 1px solid var(--bordure); padding-top: 1rem; }
+  /* schéma interactif des flux d'argent (section Présentation) */
+  .flux-bloc { --ink: var(--texte); --mute: var(--doux); --line: var(--bordure); --panel: var(--fond);
+    --imp: #d9482b; --part: #a86a00; --fr: #2a56cc; --non: #00845a; --sortie: #3d4655;
+    border: 1px solid var(--bordure); border-radius: 8px; background: var(--surface); padding: .9rem; margin: 1.2rem 0 1.6rem; }
+  .flux-legende { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; margin: 0 0 .4rem .3rem; }
+  .flux-legende span { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+  .flux-legende i, .flux-pt { display: inline-block; width: 24px; height: 5px; border-radius: 3px; }
+  .flux-legende i.pointille { background: repeating-linear-gradient(90deg, var(--doux) 0 6px, transparent 6px 11px); }
+  .flux-schema { position: relative; overflow-x: auto; }
+  .flux-schema svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .flux-schema svg text { font-family: "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+  .flux-schema .t { font-weight: 600; font-size: 15px; }
+  .flux-schema .s { font-size: 12.5px; fill: var(--mute); }
+  .flux-schema .g { font-weight: 700; font-size: 13px; fill: var(--mute); }
+  .flux-schema .noeud { cursor: pointer; }
+  .flux-schema .noeud rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+  .flux-schema .noeud:hover rect, .flux-schema .noeud:focus rect, .flux-schema .noeud.actif rect { stroke: var(--ink); stroke-width: 2; }
+  .flux-schema .noeud:focus { outline: none; }
+  .flux-schema .flux { fill: none; stroke-width: 3; transition: opacity .2s; }
+  .flux-schema .depot { stroke: var(--mute); stroke-dasharray: 6 5; }
+  .flux-schema svg.filtre .flux { opacity: .12; }
+  .flux-schema svg.filtre .flux.on { opacity: 1; stroke-width: 4.5; }
+  .flux-fiche { position: absolute; width: 300px; z-index: 2; background: var(--surface); border: 1px solid var(--bordure);
+    border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: .8rem .95rem; font-size: .9rem; line-height: 1.45; }
+  .flux-fiche p { margin: .45rem 0 0; }
+  .flux-titre { display: block; font-size: 1.05rem; }
+  .flux-sous { display: block; color: var(--doux); font-size: .85rem; }
+  .flux-statut { display: inline-block; margin-top: .35rem; padding: .05rem .55rem; border-radius: 999px; color: #fff; font-size: .82rem; font-weight: 600; }
+  .flux-dec { border-top: 1px solid var(--bordure); padding-top: .4rem; color: var(--doux); }
+  .flux-dec b { color: var(--texte); }
+  .flux-aide { color: var(--doux); font-size: .9rem; margin: .5rem .3rem 0; max-width: 100%; }
+  .flux-tableau { margin: .6rem .3rem 0; }
+  .flux-tableau summary { cursor: pointer; font-weight: 600; }
+  .flux-tableau td:first-child { font-weight: 600; }
+  .flux-tableau .pt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .flux-tableau .nowrap { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .flux-schema .flux { transition: none; } }
   @media (max-width: 900px) {
     .mise-en-page { grid-template-columns: 1fr; }
     nav.sommaire { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--bordure); }
@@ -77,6 +116,8 @@
     main { padding: 0; }
     h2 { break-before: page; }
     figure { break-inside: avoid; }
+    .flux-bloc { break-inside: avoid; }
+    .flux-fiche { display: none; }
   }
 </style>
 </head>
@@ -111,7 +152,7 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-07 de l'application · guide mis à jour le 04/12/2026</p>
+  <p>Pour la version 2026-07 de l'application · guide mis à jour le 05/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
@@ -124,6 +165,197 @@ et les <strong>impôts fédéral et du Québec</strong> qui en découlent.</p>
 <p>Son point fort : il <strong>cherche le meilleur rythme de retrait de vos REER/FERR</strong> sur toute la période,
 pour payer le moins d'impôt possible tout en vous assurant le revenu net visé. Il permet aussi de comparer
 plusieurs choix : date de départ, âge de début de la RRQ ou de la PSV.</p>
+
+<h3 id="flux">D'où vient l'argent, et où il va</h3>
+<p>Tous vos revenus arrivent dans votre compte bancaire et en repartent vers les impôts, les cotisations, vos dépenses
+et votre épargne. Pour l'impôt, ce qui compte n'est pas le compte, mais <strong>la source</strong> de chaque dollar :
+un retrait de FERR est imposable, un retrait de CELI ne l'est pas, une pension française est imposée en France seulement.
+C'est en jouant sur ces sources, année après année, que Décaisse réduit vos impôts.</p>
+<div class="flux-bloc" id="flux-bloc">
+  <div class="flux-legende" aria-label="Légende des couleurs">
+    <span><i style="background:var(--imp)"></i>Imposable au Canada</span>
+    <span><i style="background:var(--part)"></i>Imposable en partie</span>
+    <span><i style="background:var(--fr)"></i>Imposé en France seulement</span>
+    <span><i style="background:var(--non)"></i>Non imposable</span>
+    <span><i class="pointille"></i>Dépôt dans un compte</span>
+  </div>
+  <div class="flux-schema" id="flux-schema">
+<svg id="flux-svg" viewBox="0 0 1010 800" role="img" aria-label="Schéma des flux d'argent : les sources de revenu à gauche entrent dans le compte bancaire au centre ; l'argent en sort vers les impôts, cotisations et dépenses à droite, et circule dans les deux sens avec les comptes d'épargne en bas."><defs><marker id="m-can" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--imp)"></path></marker><marker id="m-part" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--part)"></path></marker><marker id="m-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fr)"></path></marker><marker id="m-non" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--non)"></path></marker><marker id="m-sortie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"></path></marker>
+  <marker id="m-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"></path></marker></defs><text class="g" x="24" y="40">Travail</text><path class="flux" data-for="sal" d="M272 72 C 340 72, 330 254, 388 254" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="sal" tabindex="0" role="button" aria-label="Salaire">
+  <rect x="24" y="50" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="50" width="6" height="46" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="71">Salaire</text>
+  <text class="s" x="42" y="88">temps plein ou partiel</text></g><path class="flux" data-for="ent" d="M272 126 C 340 126, 330 273.14285714285717, 388 273.14285714285717" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="ent" tabindex="0" role="button" aria-label="Revenu d'entreprise">
+  <rect x="24" y="104" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="104" width="6" height="46" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="125">Revenu d'entreprise</text>
+  <text class="s" x="42" y="142">travailleur autonome</text></g><text class="g" x="24" y="178">Rentes canadiennes</text><path class="flux" data-for="rpa" d="M272 210 C 340 210, 330 292.2857142857143, 388 292.2857142857143" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="rpa" tabindex="0" role="button" aria-label="Rente d'employeur">
+  <rect x="24" y="188" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="188" width="6" height="46" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="209">Rente d'employeur</text>
+  <text class="s" x="42" y="226">régime de retraite (RPA)</text></g><path class="flux" data-for="rrq" d="M272 264 C 340 264, 330 311.42857142857144, 388 311.42857142857144" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="rrq" tabindex="0" role="button" aria-label="RRQ">
+  <rect x="24" y="242" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="242" width="6" height="46" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="263">RRQ</text>
+  <text class="s" x="42" y="280">Régime de rentes du Québec</text></g><path class="flux" data-for="psv" d="M272 318 C 340 318, 330 330.57142857142856, 388 330.57142857142856" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="psv" tabindex="0" role="button" aria-label="PSV">
+  <rect x="24" y="296" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="296" width="6" height="46" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="317">PSV</text>
+  <text class="s" x="42" y="334">Sécurité de la vieillesse</text></g><path class="flux" data-for="srg" d="M272 372 C 340 372, 330 349.7142857142857, 388 349.7142857142857" style="stroke:var(--non)" marker-end="url(#m-non)"></path><g class="noeud" data-id="srg" tabindex="0" role="button" aria-label="SRG">
+  <rect x="24" y="350" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="350" width="6" height="46" rx="3" style="fill:var(--non);stroke:none"></rect>
+  <text class="t" x="42" y="371">SRG</text>
+  <text class="s" x="42" y="388">Supplément de revenu garanti</text></g><text class="g" x="24" y="424">France</text><path class="flux" data-for="base" d="M272 456 C 340 456, 330 368.8571428571429, 388 368.8571428571429" style="stroke:var(--fr)" marker-end="url(#m-fr)"></path><g class="noeud" data-id="base" tabindex="0" role="button" aria-label="Retraite de base">
+  <rect x="24" y="434" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="434" width="6" height="46" rx="3" style="fill:var(--fr);stroke:none"></rect>
+  <text class="t" x="42" y="455">Retraite de base</text>
+  <text class="s" x="42" y="472">CNAV, MSA…</text></g><path class="flux" data-for="agirc" d="M272 510 C 340 510, 330 388, 388 388" style="stroke:var(--fr)" marker-end="url(#m-fr)"></path><g class="noeud" data-id="agirc" tabindex="0" role="button" aria-label="Retraite complémentaire">
+  <rect x="24" y="488" width="248" height="46" rx="7"></rect>
+  <rect x="24" y="488" width="6" height="46" rx="3" style="fill:var(--fr);stroke:none"></rect>
+  <text class="t" x="42" y="509">Retraite complémentaire</text>
+  <text class="s" x="42" y="526">Agirc-Arrco</text></g><path class="flux" data-for="fed" d="M620 258 C 690 258, 690 93, 752 93" style="stroke:var(--ink);opacity:.75" marker-end="url(#m-sortie)"></path><g class="noeud" data-id="fed" tabindex="0" role="button" aria-label="Impôt fédéral">
+  <rect x="756" y="70" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="70" width="6" height="46" rx="3" style="fill:var(--ink);stroke:none"></rect>
+  <text class="t" x="774" y="91">Impôt fédéral</text>
+  <text class="s" x="774" y="108">après abattement du Québec</text></g><path class="flux" data-for="qc" d="M620 283.2 C 690 283.2, 690 157, 752 157" style="stroke:var(--ink);opacity:.75" marker-end="url(#m-sortie)"></path><g class="noeud" data-id="qc" tabindex="0" role="button" aria-label="Impôt du Québec">
+  <rect x="756" y="134" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="134" width="6" height="46" rx="3" style="fill:var(--ink);stroke:none"></rect>
+  <text class="t" x="774" y="155">Impôt du Québec</text>
+  <text class="s" x="774" y="172">Revenu Québec</text></g><path class="flux" data-for="imfr" d="M620 308.4 C 690 308.4, 690 221, 752 221" style="stroke:var(--fr);opacity:.75" marker-end="url(#m-fr)"></path><g class="noeud" data-id="imfr" tabindex="0" role="button" aria-label="Impôt français">
+  <rect x="756" y="198" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="198" width="6" height="46" rx="3" style="fill:var(--fr);stroke:none"></rect>
+  <text class="t" x="774" y="219">Impôt français</text>
+  <text class="s" x="774" y="236">retenue à la source</text></g><path class="flux" data-for="rec" d="M620 333.6 C 690 333.6, 690 285, 752 285" style="stroke:var(--ink);opacity:.75" marker-end="url(#m-sortie)"></path><g class="noeud" data-id="rec" tabindex="0" role="button" aria-label="Récupération PSV">
+  <rect x="756" y="262" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="262" width="6" height="46" rx="3" style="fill:var(--ink);stroke:none"></rect>
+  <text class="t" x="774" y="283">Récupération PSV</text>
+  <text class="s" x="774" y="300">si revenu net élevé</text></g><path class="flux" data-for="cot" d="M620 358.8 C 690 358.8, 690 349, 752 349" style="stroke:var(--ink);opacity:.75" marker-end="url(#m-sortie)"></path><g class="noeud" data-id="cot" tabindex="0" role="button" aria-label="Cotisations">
+  <rect x="756" y="326" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="326" width="6" height="46" rx="3" style="fill:var(--ink);stroke:none"></rect>
+  <text class="t" x="774" y="347">Cotisations</text>
+  <text class="s" x="774" y="364">RRQ · AE · RQAP · FSS</text></g><path class="flux" data-for="dep" d="M620 384 C 690 384, 690 413, 752 413" style="stroke:var(--ink);opacity:.75" marker-end="url(#m-sortie)"></path><g class="noeud" data-id="dep" tabindex="0" role="button" aria-label="Dépenses du ménage">
+  <rect x="756" y="390" width="234" height="46" rx="7"></rect>
+  <rect x="756" y="390" width="6" height="46" rx="3" style="fill:var(--ink);stroke:none"></rect>
+  <text class="t" x="774" y="411">Dépenses du ménage</text>
+  <text class="s" x="774" y="428">revenu net disponible</text></g><text class="g" x="756" y="50">Sorties</text><path class="flux depot" data-for="reer" d="M418 406 C 418 520, 110 540, 110 636" marker-end="url(#m-dep)"></path><path class="flux" data-for="reer" d="M170 640 C 170 540, 434 520, 434 410" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="reer" tabindex="0" role="button" aria-label="REER → FERR">
+  <rect x="24" y="640" width="232" height="92" rx="7"></rect>
+  <rect x="24" y="640" width="6" height="92" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="42" y="661">REER → FERR</text>
+  <text class="s" x="42" y="678">puis FERR (71 ans max.)</text><text class="s" x="42" y="702">↓ dépôt déductible</text>
+    <text class="s" x="42" y="720" style="fill:var(--imp);font-weight:600">↑ retrait imposable</text></g><path class="flux depot" data-for="cri" d="M471.3333333333333 406 C 471.3333333333333 520, 354 540, 354 636" marker-end="url(#m-dep)"></path><path class="flux" data-for="cri" d="M414 640 C 414 540, 487.3333333333333 520, 487.3333333333333 410" style="stroke:var(--imp)" marker-end="url(#m-can)"></path><g class="noeud" data-id="cri" tabindex="0" role="button" aria-label="CRI → FRV">
+  <rect x="268" y="640" width="232" height="92" rx="7"></rect>
+  <rect x="268" y="640" width="6" height="92" rx="3" style="fill:var(--imp);stroke:none"></rect>
+  <text class="t" x="286" y="661">CRI → FRV</text>
+  <text class="s" x="286" y="678">argent immobilisé</text><text class="s" x="286" y="702">↓ transfert du régime</text>
+    <text class="s" x="286" y="720" style="fill:var(--imp);font-weight:600">↑ retrait imposable</text></g><path class="flux depot" data-for="celi" d="M524.6666666666666 406 C 524.6666666666666 520, 598 540, 598 636" marker-end="url(#m-dep)"></path><path class="flux" data-for="celi" d="M658 640 C 658 540, 540.6666666666666 520, 540.6666666666666 410" style="stroke:var(--non)" marker-end="url(#m-non)"></path><g class="noeud" data-id="celi" tabindex="0" role="button" aria-label="CELI">
+  <rect x="512" y="640" width="232" height="92" rx="7"></rect>
+  <rect x="512" y="640" width="6" height="92" rx="3" style="fill:var(--non);stroke:none"></rect>
+  <text class="t" x="530" y="661">CELI</text>
+  <text class="s" x="530" y="678">libre d'impôt</text><text class="s" x="530" y="702">↓ dépôt non déductible</text>
+    <text class="s" x="530" y="720" style="fill:var(--non);font-weight:600">↑ retrait non imposable</text></g><path class="flux depot" data-for="nr" d="M578 406 C 578 520, 842 540, 842 636" marker-end="url(#m-dep)"></path><path class="flux" data-for="nr" d="M902 640 C 902 540, 594 520, 594 410" style="stroke:var(--part)" marker-end="url(#m-part)"></path><g class="noeud" data-id="nr" tabindex="0" role="button" aria-label="Non enregistré">
+  <rect x="756" y="640" width="232" height="92" rx="7"></rect>
+  <rect x="756" y="640" width="6" height="92" rx="3" style="fill:var(--part);stroke:none"></rect>
+  <text class="t" x="774" y="661">Non enregistré</text>
+  <text class="s" x="774" y="678">placements ordinaires</text><text class="s" x="774" y="702">↓ dépôt sans déduction</text>
+    <text class="s" x="774" y="720" style="fill:var(--part);font-weight:600">↑ revenus imposables</text></g><text class="g" x="24" y="770">Comptes d'épargne : l'argent y entre (↓) et en ressort (↑)</text><g aria-hidden="true">
+  <rect x="398" y="244" width="228" height="170" rx="14" style="fill:#000;opacity:.12"></rect>
+  <rect x="392" y="236" width="228" height="170" rx="14" style="fill:#00463c"></rect>
+  <rect x="392" y="236" width="228" height="44" rx="14" style="fill:#0b5a4e"></rect>
+  <text x="506" y="265" text-anchor="middle" style="fill:#e6f5c8;font:700 18px 'Inter Tight',sans-serif">Compte bancaire</text>
+  <text x="506" y="320" text-anchor="middle" style="fill:#fff;font:500 14px Inter,sans-serif">tout arrive ici</text>
+  <text x="506" y="342" text-anchor="middle" style="fill:#fff;font:500 14px Inter,sans-serif">et tout repart d'ici</text>
+  <text x="506" y="376" text-anchor="middle" style="fill:#e6f5c8;font:400 12.5px Inter,sans-serif">l'impôt dépend de la source,</text>
+  <text x="506" y="393" text-anchor="middle" style="fill:#e6f5c8;font:400 12.5px Inter,sans-serif">pas du compte</text></g><text class="g" x="506" y="216" text-anchor="middle">Entrées → compte → sorties</text></svg>
+    <div class="flux-fiche" id="flux-fiche" hidden aria-live="polite"></div>
+  </div>
+  <p class="flux-aide">Les sources de revenu (à gauche) passent par le compte bancaire ; l'argent en ressort vers les impôts,
+    les cotisations et les dépenses (à droite) et circule dans les deux sens avec les comptes d'épargne (en bas).
+    <strong>Survolez ou touchez un élément</strong> pour voir son flux, ses règles fiscales et ce que Décaisse en fait.
+    Le Supplément de revenu garanti (SRG) n'est pas modélisé ; un CRI ou un FRV s'inclut dans le solde REER/FERR.</p>
+  <details class="flux-tableau"><summary>Toutes les sources, en un coup d'œil</summary>
+    <p class="flux-aide">Règles simplifiées pour un résident du Québec (2025-2026) ; les seuils changent chaque année.</p>
+    <div class="tableau"><table><thead><tr><th>Source</th><th>Pays</th><th>Traitement fiscal</th><th>Bon à savoir</th><th>Dans Décaisse</th></tr></thead>
+    <tbody><tr>
+  <td data-l="Source">Salaire</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Imposable. L'employeur retient l'impôt et les cotisations RRQ, AE et RQAP. Crée des droits REER (18 % du revenu gagné).</td><td data-l="Décaisse">Oui : salaire actuel et salaire après le départ, avec dates.</td></tr><tr>
+  <td data-l="Source">Revenu d'entreprise</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Le bénéfice net est imposable. Cotisation RRQ double (parts employé et employeur) ; pas d'assurance-emploi sauf adhésion volontaire.</td><td data-l="Décaisse">Oui : bénéfice net annuel, mois de début et de fin.</td></tr><tr>
+  <td data-l="Source">Rente d'employeur</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Imposable. Donne droit au crédit pour revenu de pension et peut être fractionnée avec le conjoint (au Québec, à partir de 65 ans).</td><td data-l="Décaisse">Oui : rente temporaire puis normale, indexation, rente déjà versée.</td></tr><tr>
+  <td data-l="Source">RRQ</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Imposable. Demande possible de 60 à 72 ans : réduite avant 65 ans, majorée de 0,7 % par mois de report après 65 ans. Les conjoints peuvent en partager une partie.</td><td data-l="Décaisse">Oui : relevé ou montant fixe, âge de début.</td></tr><tr>
+  <td data-l="Source">PSV</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Imposable. Dès 65 ans, report jusqu'à 70 ans (+0,6 % par mois), +10 % à 75 ans. Récupérée à 15 % du revenu net au-delà d'environ 93 000 $ (93 454 $ en 2025).</td><td data-l="Décaisse">Oui : années de résidence, report, récupération.</td></tr><tr>
+  <td data-l="Source">SRG</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--non)"></span>Non imposable</td>
+  <td data-l="Bon à savoir">Pour les revenus modestes qui reçoivent la PSV. Inclus au revenu puis déduit : non imposable, mais réduit selon les autres revenus.</td><td data-l="Décaisse">Non modélisé.</td></tr><tr>
+  <td data-l="Source">Retraite de base</td><td data-l="Pays">France</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--fr)"></span>Imposé en France seulement</td>
+  <td data-l="Bon à savoir">Imposée en France seulement (convention France–Canada, art. 18 § 1) : retenue à la source des non-résidents. Exonérée au Canada, mais comptée dans le revenu net (récupération de la PSV, crédit d'âge). Pas de CSG ni CRDS pour un non-résident.</td><td data-l="Décaisse">Oui : en euros, taux de change et indexation saisis.</td></tr><tr>
+  <td data-l="Source">Retraite complémentaire</td><td data-l="Pays">France</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--fr)"></span>Imposé en France seulement</td>
+  <td data-l="Bon à savoir">Même traitement que la retraite de base : impôt français, exonérée au Canada mais comptée dans le revenu net.</td><td data-l="Décaisse">Oui, avec la retraite de base.</td></tr><tr>
+  <td data-l="Source">REER → FERR</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Cotisation déductible (droits : 18 % du revenu gagné, jusqu'à 71 ans). Conversion en FERR au plus tard à la fin de l'année des 71 ans. Retraits imposables ; le FERR impose un minimum chaque année et ses retraits sont fractionnables à partir de 65 ans.</td><td data-l="Décaisse">Oui : cœur de l'optimisation, par personne.</td></tr><tr>
+  <td data-l="Source">CRI → FRV</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--imp)"></span>Imposable au Canada</td>
+  <td data-l="Bon à savoir">Valeur d'un régime d'employeur transférée et immobilisée. Le FRV impose un retrait minimum et un maximum annuels ; les retraits sont imposables.</td><td data-l="Décaisse">À inclure dans le solde REER/FERR (sans le plafond de retrait).</td></tr><tr>
+  <td data-l="Source">CELI</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--non)"></span>Non imposable</td>
+  <td data-l="Bon à savoir">Dépôt non déductible (plafond 7 000 $ en 2025). Croissance et retraits non imposables, sans effet sur la PSV ; les droits retirés reviennent le 1er janvier suivant.</td><td data-l="Décaisse">Oui : retraits, placements du surplus, droits.</td></tr><tr>
+  <td data-l="Source">Non enregistré</td><td data-l="Pays">Canada</td>
+  <td data-l="Traitement" class="nowrap"><span class="pt" style="background:var(--part)"></span>Imposable en partie</td>
+  <td data-l="Bon à savoir">Retirer le capital n'est pas imposable. Imposables chaque année : intérêts (100 %), dividendes canadiens (majorés, avec crédit d'impôt) et gains en capital réalisés (50 %).</td><td data-l="Décaisse">Oui : rendement réduit d'un impôt forfaitaire (30 % par défaut).</td></tr></tbody></table></div>
+  </details>
+</div>
+<script>
+{
+  // Schéma des flux d'argent : le dessin est statique (lisible sans script) ; ce script ajoute la mise en
+  // évidence d'un flux et la fiche de détail au survol, au toucher ou au clavier. Aucune ressource extérieure.
+  const DONNEES = {"d": {"sal": {"n": "Salaire", "s": "temps plein ou partiel", "pays": "Canada", "t": "can", "d": "Imposable. L'employeur retient l'impôt et les cotisations RRQ, AE et RQAP. Crée des droits REER (18 % du revenu gagné).", "dec": "Oui : salaire actuel et salaire après le départ, avec dates."}, "ent": {"n": "Revenu d'entreprise", "s": "travailleur autonome", "pays": "Canada", "t": "can", "d": "Le bénéfice net est imposable. Cotisation RRQ double (parts employé et employeur) ; pas d'assurance-emploi sauf adhésion volontaire.", "dec": "Oui : bénéfice net annuel, mois de début et de fin."}, "rpa": {"n": "Rente d'employeur", "s": "régime de retraite (RPA)", "pays": "Canada", "t": "can", "d": "Imposable. Donne droit au crédit pour revenu de pension et peut être fractionnée avec le conjoint (au Québec, à partir de 65 ans).", "dec": "Oui : rente temporaire puis normale, indexation, rente déjà versée."}, "rrq": {"n": "RRQ", "s": "Régime de rentes du Québec", "pays": "Canada", "t": "can", "d": "Imposable. Demande possible de 60 à 72 ans : réduite avant 65 ans, majorée de 0,7 % par mois de report après 65 ans. Les conjoints peuvent en partager une partie.", "dec": "Oui : relevé ou montant fixe, âge de début."}, "psv": {"n": "PSV", "s": "Sécurité de la vieillesse", "pays": "Canada", "t": "can", "d": "Imposable. Dès 65 ans, report jusqu'à 70 ans (+0,6 % par mois), +10 % à 75 ans. Récupérée à 15 % du revenu net au-delà d'environ 93 000 $ (93 454 $ en 2025).", "dec": "Oui : années de résidence, report, récupération."}, "srg": {"n": "SRG", "s": "Supplément de revenu garanti", "pays": "Canada", "t": "non", "d": "Pour les revenus modestes qui reçoivent la PSV. Inclus au revenu puis déduit : non imposable, mais réduit selon les autres revenus.", "dec": "Non modélisé."}, "base": {"n": "Retraite de base", "s": "CNAV, MSA…", "pays": "France", "t": "fr", "d": "Imposée en France seulement (convention France–Canada, art. 18 § 1) : retenue à la source des non-résidents. Exonérée au Canada, mais comptée dans le revenu net (récupération de la PSV, crédit d'âge). Pas de CSG ni CRDS pour un non-résident.", "dec": "Oui : en euros, taux de change et indexation saisis."}, "agirc": {"n": "Retraite complémentaire", "s": "Agirc-Arrco", "pays": "France", "t": "fr", "d": "Même traitement que la retraite de base : impôt français, exonérée au Canada mais comptée dans le revenu net.", "dec": "Oui, avec la retraite de base."}, "reer": {"n": "REER → FERR", "s": "puis FERR (71 ans max.)", "pays": "Canada", "t": "can", "d": "Cotisation déductible (droits : 18 % du revenu gagné, jusqu'à 71 ans). Conversion en FERR au plus tard à la fin de l'année des 71 ans. Retraits imposables ; le FERR impose un minimum chaque année et ses retraits sont fractionnables à partir de 65 ans.", "dec": "Oui : cœur de l'optimisation, par personne."}, "cri": {"n": "CRI → FRV", "s": "argent immobilisé", "pays": "Canada", "t": "can", "d": "Valeur d'un régime d'employeur transférée et immobilisée. Le FRV impose un retrait minimum et un maximum annuels ; les retraits sont imposables.", "dec": "À inclure dans le solde REER/FERR (sans le plafond de retrait)."}, "celi": {"n": "CELI", "s": "libre d'impôt", "pays": "Canada", "t": "non", "d": "Dépôt non déductible (plafond 7 000 $ en 2025). Croissance et retraits non imposables, sans effet sur la PSV ; les droits retirés reviennent le 1er janvier suivant.", "dec": "Oui : retraits, placements du surplus, droits."}, "nr": {"n": "Non enregistré", "s": "placements ordinaires", "pays": "Canada", "t": "part", "d": "Retirer le capital n'est pas imposable. Imposables chaque année : intérêts (100 %), dividendes canadiens (majorés, avec crédit d'impôt) et gains en capital réalisés (50 %).", "dec": "Oui : rendement réduit d'un impôt forfaitaire (30 % par défaut)."}, "fed": {"n": "Impôt fédéral", "s": "après abattement du Québec", "pays": "Canada", "t": "sortie", "d": "Impôt fédéral sur le revenu imposable, réduit de l'abattement de 16,5 % du Québec.", "dec": "Oui."}, "qc": {"n": "Impôt du Québec", "s": "Revenu Québec", "pays": "Canada", "t": "sortie", "d": "Impôt du Québec, avec crédits d'âge, de retraite et pour personne vivant seule.", "dec": "Oui."}, "imfr": {"n": "Impôt français", "s": "retenue à la source", "pays": "France", "t": "fr", "d": "Retenu sur les pensions françaises (0 %, 12 % puis 20 % selon le montant, après abattement de 10 %).", "dec": "Oui."}, "rec": {"n": "Récupération PSV", "s": "si revenu net élevé", "pays": "Canada", "t": "sortie", "d": "15 % du revenu net au-delà du seuil, retenus sur la PSV de l'année suivante.", "dec": "Oui."}, "cot": {"n": "Cotisations", "s": "RRQ · AE · RQAP · FSS", "pays": "Canada", "t": "sortie", "d": "RRQ, AE et RQAP sur salaires et bénéfices ; cotisation au Fonds des services de santé (FSS) selon les revenus autres que salaires.", "dec": "Oui."}, "dep": {"n": "Dépenses du ménage", "s": "revenu net disponible", "pays": "Canada", "t": "sortie", "d": "Ce qui reste après impôts, cotisations et épargne : le revenu net disponible que le plan cherche à garder stable.", "dec": "Oui : c'est l'objectif de revenu net."}}, "types": {"can": "Imposable au Canada", "part": "Imposable en partie", "fr": "Imposé en France seulement", "non": "Non imposable", "sortie": "Sortie du compte"}};
+  const COULEURS = { can: "var(--imp)", part: "var(--part)", fr: "var(--fr)", non: "var(--non)", sortie: "var(--sortie)" };
+  const svg = document.getElementById("flux-svg"), boite = document.getElementById("flux-schema"),
+        fiche = document.getElementById("flux-fiche");
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cacher = () => {
+    svg.classList.remove("filtre");
+    svg.querySelectorAll(".on,.actif").forEach((e) => e.classList.remove("on", "actif"));
+    fiche.hidden = true;
+  };
+  const montrer = (noeud) => {
+    const id = noeud.dataset.id, o = DONNEES.d[id];
+    if (!o) return;
+    svg.classList.add("filtre");
+    svg.querySelectorAll(".flux").forEach((f) => f.classList.toggle("on", f.dataset.for === id));
+    svg.querySelectorAll(".noeud").forEach((g) => g.classList.toggle("actif", g === noeud));
+    fiche.innerHTML = `<strong class="flux-titre">${esc(o.n)}</strong><span class="flux-sous">${esc(o.s)} · ${esc(o.pays)}</span>
+      <span class="flux-statut" style="background:${COULEURS[o.t]}">${esc(DONNEES.types[o.t])}</span>
+      <p>${esc(o.d)}</p><p class="flux-dec"><b>Dans Décaisse :</b> ${esc(o.dec)}</p>`;
+    fiche.hidden = false;
+    // fiche à côté de l'élément : à droite des sources, à gauche des sorties, au-dessus des comptes
+    const r = noeud.getBoundingClientRect(), c = boite.getBoundingClientRect();
+    const x0 = r.left - c.left + boite.scrollLeft, y0 = r.top - c.top, L = fiche.offsetWidth, H = fiche.offsetHeight;
+    let x, y;
+    if (r.top - c.top > c.height * 0.72) { x = x0 + r.width / 2 - L / 2; y = y0 - H - 10; }
+    else if (r.left + r.width / 2 - c.left < c.width / 2) { x = x0 + r.width + 12; y = y0 - 10; }
+    else { x = x0 - L - 12; y = y0 - 10; }
+    fiche.style.left = `${Math.max(4, Math.min(x, boite.scrollWidth - L - 4))}px`;
+    fiche.style.top = `${Math.max(4, Math.min(y, c.height - H - 4))}px`;
+  };
+  const noeudDe = (e) => e.target.closest?.(".noeud");
+  svg.addEventListener("pointerover", (e) => { const n = noeudDe(e); if (n) montrer(n); });
+  svg.addEventListener("focusin", (e) => { const n = noeudDe(e); if (n) montrer(n); });
+  svg.addEventListener("click", (e) => { const n = noeudDe(e); n ? montrer(n) : cacher(); });
+  svg.addEventListener("keydown", (e) => { if (e.key === "Escape") cacher(); });
+  boite.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") cacher(); });
+}
+</script>
 
 <h3>Avertissement</h3>
 <div class="encadre important">
@@ -658,7 +890,7 @@ pas de statistiques d'utilisation, pas de publicité.</p>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-07 · guide mis à jour le 04/12/2026.</p>
+  <p>Décaisse — version 2026-07 · guide mis à jour le 05/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
