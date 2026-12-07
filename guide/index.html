@@ -152,7 +152,7 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-07 de l'application · guide mis à jour le 05/12/2026</p>
+  <p>Pour la version 2026-08 de l'application · guide mis à jour le 07/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
@@ -449,8 +449,9 @@ juin 2027 avec une rente de son employeur. Martin, né en 1962, est déjà retra
   <li><span class="badge-abonnes">ABONNÉS</span> et le numéro de version de l'application.</li>
   <li><strong>Mes scénarios</strong> : ouvre une simulation enregistrée.</li>
   <li><strong>Enregistrer</strong> la simulation affichée.</li>
+  <li><strong>Mes fichiers</strong> : ouvre le dossier de vos simulations. Ces trois boutons sont regroupés dans un cadre :
+    tout ce qui concerne vos scénarios enregistrés.</li>
   <li><strong>Exporter CSV</strong> : le tableau annuel, pour Excel.</li>
-  <li><strong>Mes fichiers</strong> : ouvre le dossier de vos simulations.</li>
   <li><strong>Aide</strong> : ouvre ce guide.</li>
   <li><strong>Masquer les paramètres</strong> : agrandit les résultats.</li>
   <li><strong>Calculer</strong> : relance le calcul et l'optimisation.</li>
@@ -729,13 +730,16 @@ Sous le tableau, une carte par variante détaille les sources de revenu brut (po
 <figure><img src="images/barre-enregistree.png" alt="Barre du haut après l'enregistrement"></figure>
 
 <h3>Où sont vos données ?</h3>
-<p>Uniquement sur votre ordinateur, dans le dossier <code>C:\Users\<em>votre nom</em>\Documents\Décaisse</code>.
-Le bouton <strong>Mes fichiers</strong>, en haut de l'écran, l'ouvre directement dans l'Explorateur. Il contient :</p>
+<p>Uniquement sur votre ordinateur, dans le dossier <code>C:\Users\<em>votre nom</em>\Documents\Décaisse</code>. Il contient :</p>
 <ul>
   <li><code>scenarios\</code> : vos simulations (un fichier <code>.json</code> par simulation) ;</li>
   <li><code>parametres\</code> et <code>publication.json</code> : les derniers paramètres officiels reçus ;</li>
   <li><code>activation.json</code> et <code>preferences.json</code> : l'activation et vos préférences.</li>
 </ul>
+<p>Le bouton <strong>Mes fichiers</strong>, en haut de l'écran, ouvre directement dans l'Explorateur le sous-dossier
+<code>scenarios</code>, celui de vos simulations. C'est là que vous pouvez supprimer, renommer ou copier une simulation :
+de retour dans l'application, la liste <strong>Mes scénarios</strong> tient compte de ces changements.
+Ne modifiez pas les autres fichiers du dossier <code>Décaisse</code> : l'application les gère elle-même.</p>
 <div class="encadre"><p><strong>Si votre dossier Documents est dans OneDrive</strong> : sur beaucoup d'ordinateurs récents,
 « Documents » dans l'Explorateur désigne en réalité un dossier OneDrive, copié dans le nuage. L'application, elle, enregistre
 volontairement vos simulations dans le dossier Documents <em>local</em> de votre ordinateur, qui n'est <strong>pas</strong>
@@ -890,7 +894,7 @@ pas de statistiques d'utilisation, pas de publicité.</p>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-07 · guide mis à jour le 05/12/2026.</p>
+  <p>Décaisse — version 2026-08 · guide mis à jour le 07/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
