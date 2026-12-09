@@ -152,7 +152,7 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-08 de l'application · guide mis à jour le 07/12/2026</p>
+  <p>Pour la version 2026-09 de l'application · guide mis à jour le 09/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
@@ -451,7 +451,8 @@ juin 2027 avec une rente de son employeur. Martin, né en 1962, est déjà retra
   <li><strong>Enregistrer</strong> la simulation affichée.</li>
   <li><strong>Mes fichiers</strong> : ouvre le dossier de vos simulations. Ces trois boutons sont regroupés dans un cadre :
     tout ce qui concerne vos scénarios enregistrés.</li>
-  <li><strong>Exporter CSV</strong> : le tableau annuel, pour Excel.</li>
+  <li><strong>Exporter CSV</strong> : le tableau annuel, pour Excel. À côté, <strong>Rapport</strong> (rapport imprimable) et
+    <strong>Assistant IA</strong> (texte de votre simulation à copier dans un assistant IA, voir la <a href="#assistant-ia">section 8</a>).</li>
   <li><strong>Aide</strong> : ouvre ce guide.</li>
   <li><strong>Masquer les paramètres</strong> : agrandit les résultats.</li>
   <li><strong>Calculer</strong> : relance le calcul et l'optimisation.</li>
@@ -512,7 +513,7 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
   <li><strong>Option de départ retenue</strong> : une option décrit un scénario de départ (date, rente). Le bouton <em>+ Option</em> en ajoute une
     (par exemple « juin 2027 » et « janvier 2029 »), que vous pourrez comparer. Choisissez <em>Déjà retraité(e)</em> si la personne ne travaille plus.</li>
   <li><strong>Date de retraite</strong> : le premier mois sans salaire.</li>
-  <li><strong>Salaire versé l'année du départ</strong> : laissez vide pour un calcul au prorata des mois travaillés.</li>
+  <li><strong>Salaire versé l'année du départ</strong> (brut) : laissez vide pour un calcul au prorata des mois travaillés.</li>
   <li><strong>Mois cotisés à la RRQ jusqu'au départ</strong> : laissez vide, l'application les calcule.</li>
   <li><strong>Rente d'un régime de retraite d'employeur</strong> : cochez <em>Oui</em> si vous en avez une, puis indiquez :
     <ul>
@@ -620,28 +621,38 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
   ou calculer. L'optimisation choisit, pour chaque année, combien retirer du REER/FERR afin d'obtenir la
   <strong>plus grande épargne finale nette d'impôt</strong> (en dollars de 2026), tout en vous assurant le revenu net visé.</p>
 <ul>
-  <li><strong>Impôt latent sur le FERR restant en fin de plan</strong> (30 % par défaut). Le FERR n'a jamais été imposé :
+  <li id="impot-ferr-fin"><strong>Impôt sur le FERR restant en fin de plan.</strong> Le FERR n'a jamais été imposé :
     un solde de 300 000 $ à la fin du plan ne vaut pas 300 000 $, car il sera imposé un jour (au plus tard au décès du
     dernier conjoint, où tout le solde s'ajoute au revenu de l'année). L'optimisation compare donc deux choix :
-    <em>retirer maintenant</em> (impôt au taux marginal de l'année, surplus placé dans le CELI, où il ne sera plus jamais
-    imposé) ou <em>laisser dans le FERR</em> (imposé plus tard à ce taux latent).
+    <em>retirer maintenant</em> (impôt au taux de l'année, surplus placé dans le CELI, où il ne sera plus jamais
+    imposé) ou <em>laisser dans le FERR</em> (imposé plus tard). Retirer davantage une année est avantageux tant que
+    l'impôt payé maintenant sur ce supplément reste sous l'impôt prévu plus tard. Deux façons de prévoir cet impôt :
     <ul>
-      <li>Plus ce taux est <strong>élevé</strong>, plus le programme vide le FERR tôt, en profitant des années où votre
-        taux marginal est bas : souvent entre la retraite et le début de la RRQ et de la PSV, ou l'année des 65 ans,
-        quand le fractionnement des revenus de retraite devient possible au Québec. Un gros retrait une année donnée,
-        en bonne partie placé dans le CELI, vient généralement de là.</li>
-      <li>Plus il est <strong>bas</strong>, plus l'argent reste dans le FERR.</li>
-      <li>Conseil : essayez 25 %, 30 % et 40 %. Si le plan change peu, votre stratégie est solide ; s'il change beaucoup,
-        parlez-en avec votre planificateur (le taux réel dépend de votre succession et de l'ordre des décès).</li>
-    </ul></li>
+      <li><strong>Taux fixe</strong> (30 % par défaut) : un seul taux, quel que soit le solde restant. Plus il est
+        <strong>élevé</strong>, plus le programme vide le FERR tôt, en profitant des années où votre impôt est bas :
+        souvent entre la retraite et le début de la RRQ et de la PSV, ou l'année des 65 ans, quand le fractionnement
+        des revenus de retraite devient possible au Québec. Un gros retrait une année donnée, en bonne partie placé dans
+        le CELI, vient généralement de là. Plus il est <strong>bas</strong>, plus l'argent reste dans le FERR.</li>
+      <li><strong>Impôt réel si … est le survivant</strong> (recommandé pour un couple) : au premier décès, le FERR passe
+        au conjoint sans impôt ; l'application suppose que le survivant décède la dernière année du plan et calcule,
+        avec le moteur fiscal, l'impôt qu'il paierait seul sur tout solde restant, avec ses propres revenus. Plus le
+        solde est élevé, plus le taux monte, comme dans la réalité. Comme personne ne sait lequel des deux survivra,
+        essayez les deux choix : le résultat dépend beaucoup des revenus de chacun (par exemple, des pensions
+        imposées à l'étranger réduisent l'impôt canadien du survivant).</li>
+    </ul>
+    <figure class="moyenne"><img src="images/estimer-latent.png" alt="Fenêtre Estimer l'impôt latent sur le FERR"></figure>
+    Avec le taux fixe, le bouton <strong>Estimer…</strong> calcule, pour chaque survivant possible, l'impôt qu'il paierait
+    sur le solde du FERR du dernier calcul (ou, si le FERR est presque vide, sur ses premiers dollars). Vous pouvez alors
+    reprendre ce taux, ou passer directement à l'impôt réel. Si le plan change peu d'un choix à l'autre, votre stratégie
+    est solide ; s'il change beaucoup, parlez-en avec votre planificateur.</li>
   <li><strong>Impôt sur les rendements hors CELI</strong> (30 % par défaut). Quand vos revenus nets dépassent vos besoins et
     que vos droits CELI sont épuisés, le surplus va dans un compte non enregistré (colonne « Placé non enr. »). Ses
     rendements sont imposés chaque année à ce taux simplifié : à 5 % de rendement, il croît d'environ 3,5 % par an.
     Ce réglage change peu les décisions ; une valeur plus basse (20 à 25 %) se défend si ces placements rapportent
     surtout des gains en capital ou des dividendes canadiens.</li>
-  <li><strong>Calculer les cotisations RRQ, AE et RQAP sur les salaires</strong> : laissez coché. Les retenues réelles
-    sur la paie sont déduites des salaires, avec leur effet sur l'impôt (crédit ou déduction). Cela ne joue que les
-    années où il y a un salaire.</li>
+  <li><strong>Cotisations RRQ, AE et RQAP</strong> : obligatoires, elles sont toujours calculées sur les salaires (aucun
+    réglage). Les retenues réelles sur la paie sont déduites des salaires, avec leur effet sur l'impôt (crédit ou
+    déduction). Saisissez donc les salaires en <strong>brut</strong>.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -696,6 +707,22 @@ cette seule saisie. Le retrait minimum du FERR reste toujours appliqué.</p>
 <p>Pour chaque année, l'application explique d'où vient chaque revenu brut et <strong>pourquoi</strong> elle propose ces retraits et placements.</p>
 <figure><img src="images/r-raisonnement.png" alt="Raisonnement du décaissement"></figure>
 
+<p>La rubrique <strong>Pourquoi ce montant de retrait REER/FERR cette année ?</strong> détaille le choix du retrait :</p>
+<ul>
+  <li>le retrait <strong>au-delà du minimum obligatoire</strong>, l'impôt moyen payé sur ce supplément et le <strong>gain estimé</strong>
+    par rapport à le laisser dans le FERR jusqu'à la fin du plan ;</li>
+  <li>ce qui <strong>arrête</strong> le retrait : le plus souvent, un dollar de plus serait imposé autant que l'impôt prévu sur le
+    FERR en fin de plan (voir <a href="#impot-ferr-fin">Impôt sur le FERR restant en fin de plan</a>) ; parfois les droits
+    CELI épuisés, ou le FERR vidé ;</li>
+  <li>ce qui rend l'année <strong>favorable</strong> : RRQ ou PSV pas encore versées, première année où le REER/FERR peut être
+    retiré ;</li>
+  <li>les <strong>droits CELI</strong> disponibles pour placer le surplus.</li>
+</ul>
+<figure class="moyenne"><img src="images/r-analyse-retrait.png" alt="Analyse du retrait REER/FERR d'une année"></figure>
+<div class="encadre note"><p><strong>Un gros retrait une année ?</strong> Lisez le gain estimé. Près du seuil, quand un dollar de
+plus serait imposé à peu près autant qu'en fin de plan, retirer un peu plus ou un peu moins change très peu le résultat :
+un plan plus régulier peut coûter presque rien. L'application le signale.</p></div>
+
 <p>Sous les résultats, une mention rappelle que le plan est une estimation :</p>
 <figure class="moyenne"><img src="images/r-mention.png" alt="Mention sous les résultats"></figure>
 
@@ -709,7 +736,8 @@ Le nombre de variantes s'affiche à côté du bouton ; chacune prend de 5 à 20 
 <p>Cliquez sur <strong>Lancer la comparaison</strong>. Chaque variante est optimisée séparément, puis le tableau les compare :</p>
 <ul>
   <li><strong>Impôts cumulés</strong> sur toute la période, en dollars de 2026 ;</li>
-  <li><strong>Épargne finale nette</strong> : ce qui reste à la fin du plan, après l'impôt latent sur le FERR, en dollars de 2026.</li>
+  <li><strong>Épargne finale nette</strong> : ce qui reste à la fin du plan, après l'impôt sur le FERR restant (taux fixe ou impôt
+    réel du survivant, selon votre choix), en dollars de 2026.</li>
 </ul>
 <p>À revenu net égal chaque année, la variante qui laisse <strong>la plus grande épargne finale nette</strong> est la plus avantageuse ; elle est marquée « meilleure épargne ».
 Sous le tableau, une carte par variante détaille les sources de revenu brut (pour une année choisie ou en moyenne).</p>
@@ -726,8 +754,24 @@ Sous le tableau, une carte par variante détaille les sources de revenu brut (po
   <li><strong>Rapport</strong> : ouvre dans un nouvel onglet un rapport détaillé du dernier calcul : d'abord le rappel des paramètres
     de la simulation, puis le plan de décaissement (synthèse, graphiques, tableaux annuels et détail de chaque année).
     Le bouton <strong>Imprimer / enregistrer en PDF</strong> du rapport permet de l'imprimer ou de le garder en PDF.</li>
+  <li><strong>Assistant IA</strong> : texte de votre simulation, à copier dans un assistant IA (voir ci-dessous).</li>
 </ul>
 <figure><img src="images/barre-enregistree.png" alt="Barre du haut après l'enregistrement"></figure>
+
+<h3 id="assistant-ia">Demander l'avis d'un assistant IA</h3>
+<p>Le bouton <strong>Assistant IA</strong> prépare un texte qui décrit votre dernier calcul : consignes pour l'assistant,
+situation, hypothèses, chiffres clés, tableau année par année, analyse des retraits REER/FERR, limites du modèle et
+quelques questions pour commencer. Collez-le dans l'assistant de votre choix (ChatGPT, Claude, Copilot…), puis posez vos
+questions : pourquoi tel retrait, quelles variantes tester, quels risques le plan ne couvre pas.</p>
+<figure><img src="images/texte-ia.png" alt="Fenêtre Texte pour un assistant IA"></figure>
+<ul>
+  <li><strong>Décaisse n'envoie rien</strong> : la fenêtre montre le texte complet ; c'est vous qui le copiez (bouton
+    <strong>Copier le texte</strong>) et décidez de le partager.</li>
+  <li>Le texte ne contient <strong>ni vos prénoms</strong> (« P1 », « P2 ») <strong>ni votre mois de naissance</strong>
+    (année seulement), mais il contient vos <strong>montants</strong>, arrondis à la centaine, en dollars de chaque année.</li>
+  <li>Un assistant IA peut se tromper, en particulier sur les règles fiscales : ses réponses aident à comprendre et à
+    préparer vos questions ; elles ne remplacent pas votre planificateur financier.</li>
+</ul>
 
 <h3>Où sont vos données ?</h3>
 <p>Uniquement sur votre ordinateur, dans le dossier <code>C:\Users\<em>votre nom</em>\Documents\Décaisse</code>. Il contient :</p>
@@ -805,6 +849,9 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
   <li>La <strong>seule</strong> communication par Internet est le <strong>téléchargement</strong> du fichier des paramètres officiels
     (<code>https://pfaye0366.github.io/Decaisse/publication.json</code>), à chaque démarrage. Comme pour toute page Web, le serveur qui l'héberge (GitHub) voit l'adresse IP de la connexion.</li>
   <li>Rien n'est envoyé : ni vos simulations, ni votre courriel, ni votre code. L'activation se vérifie sur votre ordinateur, à partir d'une empreinte chiffrée.</li>
+  <li>Le bouton <strong>Assistant IA</strong> ne fait que préparer un texte. Si vous le collez dans un assistant en ligne, ce
+    service reçoit vos montants (sans vos prénoms ni votre mois de naissance) : c'est votre choix, selon ses conditions
+    d'utilisation.</li>
   <li>Le fichier téléchargé est <strong>signé numériquement</strong> : l'application refuse tout fichier qui ne vient pas de l'administrateur.</li>
 </ul>
 
@@ -834,7 +881,9 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
 <p>Le modèle simplifie la réalité. Gardez en tête notamment :</p>
 <ul>
   <li>Le <strong>Supplément de revenu garanti (SRG)</strong> et l'allocation au survivant ne sont pas calculés.</li>
-  <li>Le <strong>décès d'un conjoint</strong> (rente de conjoint survivant, transfert du FERR) n'est pas modélisé.</li>
+  <li>Le <strong>décès d'un conjoint</strong> (rente de conjoint survivant, transfert du FERR) n'est pas modélisé pendant le plan.
+    Seul l'impôt sur le FERR restant en fin de plan peut tenir compte du survivant (impôt réel), sans sa rente de conjoint
+    survivant de la RRQ ; c'est à vous de choisir lequel des deux survit.</li>
   <li>Les <strong>CRI et FRV</strong> (fonds immobilisés, avec un retrait maximum) ne sont pas distingués des REER/FERR.</li>
   <li>Les placements <strong>non enregistrés</strong> sont imposés à un taux forfaitaire : gains en capital et dividendes ne sont pas distingués.</li>
   <li>Le <strong>rendement</strong> est constant chaque année : les variations des marchés ne sont pas simulées.</li>
@@ -894,7 +943,7 @@ pas de statistiques d'utilisation, pas de publicité.</p>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-08 · guide mis à jour le 07/12/2026.</p>
+  <p>Décaisse — version 2026-09 · guide mis à jour le 09/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
