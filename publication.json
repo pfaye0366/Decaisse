@@ -1,7 +1,7 @@
 {
  "contenu": {
   "format": 1,
-  "publie_le": "2026-12-09T14:00:18",
+  "publie_le": "2026-12-11T08:31:02",
   "version_app": "2026-09",
   "lien_telechargement": "https://github.com/pfaye0366/Decaisse/releases/latest",
   "parametres": {
@@ -133,8 +133,10 @@
   },
   "utilisateurs": [
    "75fed4f5d188443b6df0ddbe445dcd3dc1f4a2a6ae60dd25ebb5d8d476e0bec2",
+   "9b3cb687bca17bb62728fb419c9149becf6fda1cef3d245a0bb2c2275ce6148d",
+   "d0e38af3916a60522bda30c7e8701c1190d84c807a47bdb31355e61108586293",
    "ef8cc23ec5e96d777c36f7b5e6fe26e3bb321a5e816bcbff68179b15083de468"
   ]
  },
- "signature": "eXjgPyiV6YFFpekfY4tFPv7SdMDam1gJ/X5SJqQLgPq8vFDON2HTucV1A37OQ4lEUHiKRm2uqF4egOX9d0SKAA=="
+ "signature": "7FtXo52iijk/T7NR8gDAAXuDB561CJAVgafdZsQWByiPlZF/uRxYqFGhlHrJuKma1Q/8uJwj6StWzUNCyh4bAw=="
 }
