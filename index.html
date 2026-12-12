@@ -164,8 +164,7 @@
   .adresse b{color:var(--encre);user-select:all}
   .copier{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--ligne);border-radius:6px;background:#fff;color:var(--vert);cursor:pointer}
   .copier:hover{border-color:var(--vert)}
-  .infos-p{font-size:14px;margin:14px 0 0 !important}
-  .intro-p .note-p{font-size:13.5px;margin:16px 0 0}
+    .intro-p .note-p{font-size:13.5px;margin:16px 0 0}
   .colonnes-p{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-content:start}
   .colonnes-p h3{font-size:16px;margin:0 0 10px;color:var(--encre)}
   .colonnes-p ul{list-style:none;margin:0;padding:0}
@@ -174,6 +173,29 @@
   .profils{grid-column:1/-1;background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:14px 18px;font-size:14.5px;color:var(--gris)}
   .profils b{color:var(--encre)}
   @media (max-width:900px){.boite-p,.colonnes-p{grid-template-columns:1fr;padding:28px}}
+  [hidden]{display:none !important}
+  section[id],div[id]{scroll-margin-top:84px}
+  .demande{max-width:640px;margin:28px auto 0;text-align:left;display:grid;gap:16px}
+  .demande .ligne{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .demande label{display:grid;gap:6px;font-weight:600;font-size:15px}
+  .demande small{font-weight:400;color:var(--gris)}
+  .demande input:not([type=radio]):not([type=checkbox]),.demande select,.demande textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #cfd8d3;border-radius:8px;background:#fff;width:100%}
+  .demande input:focus,.demande select:focus,.demande textarea:focus{outline:2px solid var(--vert-2);outline-offset:1px;border-color:transparent}
+  .demande fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+  .demande legend{font-weight:600;font-size:15px;margin-bottom:6px;width:100%}
+  .demande .choix{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+  .demande .case{font-size:14.5px;color:var(--gris)}
+  .demande .case input{margin-top:4px;flex:none}
+  .demande button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}
+  .demande button[disabled]{opacity:.6;cursor:wait}
+  .demande .invalide{border-color:#c0392b !important}
+  .demande .etat{margin:0;font-size:14.5px;min-height:1em}
+  .demande .etat.erreur{color:#b03a2e}
+  .demande .rappel{margin:0;font-size:13px;color:var(--gris)}
+  .merci{max-width:640px;margin:28px auto 0;background:#fff;border:1px solid var(--ligne);border-left:4px solid var(--vert-2);border-radius:10px;padding:20px 24px;text-align:left}
+  .merci h3{margin:0 0 6px;color:var(--vert)}
+  .merci p{margin:0}
+  @media (max-width:700px){.demande .ligne{grid-template-columns:1fr}}
   .bandeau-avert{background:#fbeedf;border-top:4px solid var(--orange);border-bottom:1px solid #f0d9c2;padding:36px 0;color:#5a2d0f}
   .bandeau-avert .conteneur{display:flex;gap:24px;align-items:flex-start}
   .bandeau-avert svg{flex:none;color:var(--orange);margin-top:2px}
@@ -235,9 +257,7 @@
         <span class="surtitre">Programme Pionniers · phase de test</span>
         <h2>Testez Décaisse avec votre vraie situation, gratuitement pendant un an.</h2>
         <p>Décaisse est prêt à être éprouvé sur de vrais cas. Nous cherchons des personnes et des couples résidant au Québec, retraités ou proches de la retraite, pour l'utiliser et nous dire ce qui fonctionne, ce qui manque et ce qui n'est pas clair.</p>
-        <a class="btn btn-plein" href="mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20candidature%20testeur&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20participer%20aux%20tests%20de%20D%C3%A9caisse.%0A%0A-%20Personne%20seule%20ou%20couple%20%3A%0A-%20D%C3%A9j%C3%A0%20retrait%C3%A9%28e%29%20ou%20d%C3%A9part%20pr%C3%A9vu%20en%20%3A%0A-%20Pension%20fran%C3%A7aise%20%28oui%20/%20non%29%20%3A%0A-%20Courriel%20avec%20lequel%20j%27utiliserai%20l%27application%20%3A%0A%0A%28Inutile%20d%27envoyer%20vos%20montants%20%3A%20vos%20chiffres%20restent%20sur%20votre%20ordinateur.%29%0A">Poser ma candidature</a>
-        <div class="adresse"><span>ou écrivez à</span> <b class="courriel">decaisse@alertrade.ca</b> <button type="button" class="copier" onclick="copierAdresse(this)">Copier l'adresse</button></div>
-        <p class="infos-p">Indiquez-nous : personne seule ou couple ; déjà retraité(e) ou date de départ prévue ; pension française (oui ou non) ; courriel avec lequel vous utiliserez l'application.</p>
+        <a class="btn btn-plein" href="#acces" data-test="oui">Demander l'accès</a>
         <p class="note-p">Vous n'avez pas à nous transmettre vos montants : vos chiffres restent sur votre ordinateur. Seuls vos commentaires nous intéressent.</p>
       </div>
       <div class="colonnes-p">
@@ -393,18 +413,57 @@
   </div>
 </section>
 
-<!-- APPEL -->
+<!-- DEMANDE D'ACCÈS -->
 <div class="appel" id="acces" style="padding-top:0">
   <div class="conteneur">
     <div class="boite">
-      <span class="surtitre">Programme Pionniers</span>
-      <h2>Préparez votre retraite, et aidez-nous à améliorer Décaisse.</h2>
-      <p>Pendant la phase de test, l'accès est réservé aux pionniers. Envoyez votre candidature : nous vous répondrons avec votre code d'activation et le lien de téléchargement.</p>
-      <div class="actions" style="justify-content:center">
-        <a class="btn btn-plein" href="mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20candidature%20testeur&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20participer%20aux%20tests%20de%20D%C3%A9caisse.%0A%0A-%20Personne%20seule%20ou%20couple%20%3A%0A-%20D%C3%A9j%C3%A0%20retrait%C3%A9%28e%29%20ou%20d%C3%A9part%20pr%C3%A9vu%20en%20%3A%0A-%20Pension%20fran%C3%A7aise%20%28oui%20/%20non%29%20%3A%0A-%20Courriel%20avec%20lequel%20j%27utiliserai%20l%27application%20%3A%0A%0A%28Inutile%20d%27envoyer%20vos%20montants%20%3A%20vos%20chiffres%20restent%20sur%20votre%20ordinateur.%29%0A">Poser ma candidature</a>
-        <a class="btn btn-contour" href="guide/" target="_blank" rel="noopener">Lire le guide</a>
+      <span class="surtitre">Demande d'accès</span>
+      <h2>Demandez votre accès à Décaisse</h2>
+      <p>Nous vous répondrons par courriel avec votre code d'activation et le lien de téléchargement (Windows 10 ou 11).</p>
+
+      <form id="demande" class="demande" novalidate>
+        <div class="ligne">
+          <label>Prénom<input name="prenom" maxlength="60" required autocomplete="given-name"></label>
+          <label>Nom<input name="nom" maxlength="60" required autocomplete="family-name"></label>
+        </div>
+        <label>Courriel <small>celui avec lequel vous utiliserez l'application</small>
+          <input name="courriel" type="email" maxlength="254" required autocomplete="email"></label>
+        <div class="ligne">
+          <fieldset><legend>Vous êtes</legend>
+            <label class="choix"><input type="radio" name="foyer" value="Personne seule" required> Personne seule</label>
+            <label class="choix"><input type="radio" name="foyer" value="Couple"> Couple</label>
+          </fieldset>
+          <fieldset><legend>Pension française</legend>
+            <label class="choix"><input type="radio" name="pension" value="Oui" required> Oui</label>
+            <label class="choix"><input type="radio" name="pension" value="Non"> Non</label>
+            <label class="choix"><input type="radio" name="pension" value="Je ne sais pas"> Je ne sais pas</label>
+          </fieldset>
+        </div>
+        <label>Retraite
+          <select name="retraite" required>
+            <option value="">Choisissez…</option>
+            <option>Déjà retraité(e)</option>
+            <option>D'ici 1 an</option>
+            <option>Dans 1 à 3 ans</option>
+            <option>Dans 3 à 5 ans</option>
+            <option>Dans plus de 5 ans</option>
+          </select></label>
+        <label>Message <small>facultatif</small>
+          <textarea name="message" maxlength="1000" rows="3"></textarea></label>
+        <label class="choix case"><input type="checkbox" name="test" value="oui"> <span>Je souhaite participer à la phase de test : accès gratuit un an en échange de mes commentaires.</span></label>
+        <label class="choix case"><input type="checkbox" name="consentement" value="oui" required> <span>J'accepte que ces renseignements soient conservés pour traiter ma demande, conformément à la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+        <input type="hidden" name="politique" value="2026-12">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsmX_wN5wCGDx5K" data-language="fr" data-theme="light"></div>
+        <button type="submit" class="btn btn-plein">Envoyer ma demande</button>
+        <p class="etat" role="status" aria-live="polite"></p>
+        <p class="rappel">Ne nous envoyez aucun montant : vos chiffres restent sur votre ordinateur.</p>
+      </form>
+      <div class="merci" hidden>
+        <h3>Demande reçue, merci !</h3>
+        <p>Nous vous répondrons par courriel dans les prochains jours, depuis decaisse@alertrade.ca.</p>
       </div>
-      <div class="adresse centre"><span>ou écrivez à</span> <b class="courriel">decaisse@alertrade.ca</b> <button type="button" class="copier" onclick="copierAdresse(this)">Copier l'adresse</button></div>
+
+      <div class="adresse centre"><span>Un problème avec le formulaire ? Écrivez à</span> <b class="courriel">decaisse@alertrade.ca</b> <button type="button" class="copier" onclick="copierAdresse(this)">Copier l'adresse</button></div>
     </div>
   </div>
 </div>
@@ -422,10 +481,65 @@
 <footer>
   <div class="conteneur grille">
     <a class="marque" href="#"><img src="images/decaisse-icone.svg" alt=""><b>Décaisse</b></a>
-    <div>© 2026 Décaisse<a href="guide/" target="_blank" rel="noopener">Guide</a><a href="#confidentialite">Confidentialité</a><a href="mailto:decaisse@alertrade.ca">Contact</a></div>
+    <div>© 2026 Décaisse<a href="guide/" target="_blank" rel="noopener">Guide</a><a href="confidentialite.html">Politique de confidentialité</a><a href="mailto:decaisse@alertrade.ca">Contact</a></div>
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  // Demande d'accès : envoi au Worker decaisse-signup (Turnstile → base Notion)
+  var ADRESSE_API = "https://api-decaisse.alertrade.ca/";
+  (function () {
+    var form = document.getElementById("demande");
+    var etat = form.querySelector(".etat");
+    var bouton = form.querySelector("button[type=submit]");
+
+    // Boutons « Demander l'accès » de la section phase de test : cochent la case correspondante
+    document.querySelectorAll('a[data-test="oui"]').forEach(function (a) {
+      a.addEventListener("click", function () { form.elements.test.checked = true; });
+    });
+
+    function signaler(message, erreur) {
+      etat.textContent = message;
+      etat.className = "etat" + (erreur ? " erreur" : "");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.querySelectorAll(".invalide").forEach(function (el) { el.classList.remove("invalide"); });
+      var manquants = Array.prototype.filter.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+      if (manquants.length) {
+        manquants.forEach(function (el) { el.classList.add("invalide"); });
+        signaler(form.elements.consentement.checkValidity() ? "Complétez les champs signalés." : "Complétez les champs signalés et cochez la case de consentement.", true);
+        manquants[0].focus();
+        return;
+      }
+      var donnees = new FormData(form);
+      if (!donnees.get("cf-turnstile-response")) {
+        signaler("Vérification anti-robot en cours : patientez un instant puis réessayez.", true);
+        return;
+      }
+      bouton.disabled = true;
+      signaler("Envoi en cours…", false);
+      fetch(ADRESSE_API, { method: "POST", body: donnees })
+        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (r) {
+          if (r.success) {
+            form.hidden = true;
+            document.querySelector(".merci").hidden = false;
+          } else {
+            signaler(r.message || "L'envoi a échoué, réessayez plus tard.", true);
+            if (window.turnstile) turnstile.reset();
+          }
+        })
+        .catch(function () {
+          signaler("Connexion impossible : vérifiez votre accès à Internet et réessayez.", true);
+          if (window.turnstile) turnstile.reset();
+        })
+        .then(function () { bouton.disabled = false; });
+    });
+  })();
+</script>
 <script>
   // « Copier l'adresse » : utile quand le lien de courriel n'ouvre rien (courriel lu dans un navigateur)
   function copierAdresse(bouton) {
