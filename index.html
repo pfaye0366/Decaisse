@@ -159,6 +159,12 @@
   .boite-p{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;border:1.5px solid var(--orange);border-radius:18px;padding:44px;background:linear-gradient(135deg,var(--orange-pale),#fff 60%)}
   .intro-p h2{color:var(--vert);font-size:30px;margin:6px 0 14px}
   .intro-p p{color:var(--gris);margin:0 0 24px}
+  .adresse{margin-top:14px;font-size:15px;color:var(--gris);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .adresse.centre{justify-content:center;margin-top:18px}
+  .adresse b{color:var(--encre);user-select:all}
+  .copier{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--ligne);border-radius:6px;background:#fff;color:var(--vert);cursor:pointer}
+  .copier:hover{border-color:var(--vert)}
+  .infos-p{font-size:14px;margin:14px 0 0 !important}
   .intro-p .note-p{font-size:13.5px;margin:16px 0 0}
   .colonnes-p{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-content:start}
   .colonnes-p h3{font-size:16px;margin:0 0 10px;color:var(--encre)}
@@ -190,7 +196,7 @@
       <a href="#fonctions">Fonctionnalités</a>
       <a href="#france">France–Québec</a>
       <a href="#confidentialite">Confidentialité</a>
-      <a href="guide/">Guide</a>
+      <a href="guide/" target="_blank" rel="noopener">Guide</a>
       <a class="btn btn-plein" href="#pionniers">Devenir testeur</a>
     </nav>
   </div>
@@ -205,7 +211,7 @@
       <p class="chapeau">Décaisse calcule, année par année, combien retirer de vos REER, FERR et CELI pour obtenir le revenu voulu et payer le moins d'impôt possible sur toute la retraite.</p>
       <div class="actions">
         <a class="btn btn-plein" href="#pionniers">Devenir testeur</a>
-        <a class="btn btn-contour" href="guide/">Découvrir le guide</a>
+        <a class="btn btn-contour" href="guide/" target="_blank" rel="noopener">Découvrir le guide</a>
       </div>
     </div>
     <div>
@@ -230,6 +236,8 @@
         <h2>Testez Décaisse avec votre vraie situation, gratuitement pendant un an.</h2>
         <p>Décaisse est prêt à être éprouvé sur de vrais cas. Nous cherchons des personnes et des couples résidant au Québec, retraités ou proches de la retraite, pour l'utiliser et nous dire ce qui fonctionne, ce qui manque et ce qui n'est pas clair.</p>
         <a class="btn btn-plein" href="mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20candidature%20testeur&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20participer%20aux%20tests%20de%20D%C3%A9caisse.%0A%0A-%20Personne%20seule%20ou%20couple%20%3A%0A-%20D%C3%A9j%C3%A0%20retrait%C3%A9%28e%29%20ou%20d%C3%A9part%20pr%C3%A9vu%20en%20%3A%0A-%20Pension%20fran%C3%A7aise%20%28oui%20/%20non%29%20%3A%0A-%20Courriel%20avec%20lequel%20j%27utiliserai%20l%27application%20%3A%0A%0A%28Inutile%20d%27envoyer%20vos%20montants%20%3A%20vos%20chiffres%20restent%20sur%20votre%20ordinateur.%29%0A">Poser ma candidature</a>
+        <div class="adresse"><span>ou écrivez à</span> <b class="courriel">decaisse@alertrade.ca</b> <button type="button" class="copier" onclick="copierAdresse(this)">Copier l'adresse</button></div>
+        <p class="infos-p">Indiquez-nous : personne seule ou couple ; déjà retraité(e) ou date de départ prévue ; pension française (oui ou non) ; courriel avec lequel vous utiliserez l'application.</p>
         <p class="note-p">Vous n'avez pas à nous transmettre vos montants : vos chiffres restent sur votre ordinateur. Seuls vos commentaires nous intéressent.</p>
       </div>
       <div class="colonnes-p">
@@ -345,7 +353,7 @@
           <li>Impôt français des non-résidents (retenue à la source et cotisation maladie) calculé à part</li>
           <li>Pension française exonérée au Canada, mais comptée pour la récupération de la PSV et le crédit en raison de l'âge</li>
           <li>Montants en euros, avec le taux de change et l'indexation de votre choix</li>
-          <li>Années travaillées en France prises en compte pour l'admissibilité à la PSV (accord de sécurité sociale)</li>
+          <li>Arrivé(e) au Canada depuis moins de 10 ans ? Vos périodes de cotisation en France peuvent vous ouvrir droit à une PSV partielle (accord France–Canada de sécurité sociale)</li>
         </ul>
       </div>
       <div><div class="capture"><img src="images/france-detail.png" alt="Détail d'une année : pensions françaises et impôt France"></div>
@@ -394,8 +402,9 @@
       <p>Pendant la phase de test, l'accès est réservé aux pionniers. Envoyez votre candidature : nous vous répondrons avec votre code d'activation et le lien de téléchargement.</p>
       <div class="actions" style="justify-content:center">
         <a class="btn btn-plein" href="mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20candidature%20testeur&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20participer%20aux%20tests%20de%20D%C3%A9caisse.%0A%0A-%20Personne%20seule%20ou%20couple%20%3A%0A-%20D%C3%A9j%C3%A0%20retrait%C3%A9%28e%29%20ou%20d%C3%A9part%20pr%C3%A9vu%20en%20%3A%0A-%20Pension%20fran%C3%A7aise%20%28oui%20/%20non%29%20%3A%0A-%20Courriel%20avec%20lequel%20j%27utiliserai%20l%27application%20%3A%0A%0A%28Inutile%20d%27envoyer%20vos%20montants%20%3A%20vos%20chiffres%20restent%20sur%20votre%20ordinateur.%29%0A">Poser ma candidature</a>
-        <a class="btn btn-contour" href="guide/">Lire le guide</a>
+        <a class="btn btn-contour" href="guide/" target="_blank" rel="noopener">Lire le guide</a>
       </div>
+      <div class="adresse centre"><span>ou écrivez à</span> <b class="courriel">decaisse@alertrade.ca</b> <button type="button" class="copier" onclick="copierAdresse(this)">Copier l'adresse</button></div>
     </div>
   </div>
 </div>
@@ -413,9 +422,24 @@
 <footer>
   <div class="conteneur grille">
     <a class="marque" href="#"><img src="images/decaisse-icone.svg" alt=""><b>Décaisse</b></a>
-    <div>© 2026 Décaisse<a href="guide/">Guide</a><a href="#confidentialite">Confidentialité</a><a href="mailto:decaisse@alertrade.ca">Contact</a></div>
+    <div>© 2026 Décaisse<a href="guide/" target="_blank" rel="noopener">Guide</a><a href="#confidentialite">Confidentialité</a><a href="mailto:decaisse@alertrade.ca">Contact</a></div>
   </div>
 </footer>
 
+<script>
+  // « Copier l'adresse » : utile quand le lien de courriel n'ouvre rien (courriel lu dans un navigateur)
+  function copierAdresse(bouton) {
+    var adresse = "decaisse@alertrade.ca";
+    var fait = function () { bouton.textContent = "Adresse copiée ✓"; setTimeout(function () { bouton.textContent = "Copier l'adresse"; }, 2500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(adresse).then(fait, function () { secours(adresse); fait(); });
+    } else { secours(adresse); fait(); }
+  }
+  function secours(texte) {
+    var zone = document.createElement("textarea");
+    zone.value = texte; zone.style.position = "fixed"; zone.style.opacity = "0";
+    document.body.appendChild(zone); zone.select(); document.execCommand("copy"); zone.remove();
+  }
+</script>
 </body>
 </html>
