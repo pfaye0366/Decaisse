@@ -8,7 +8,7 @@ de retrait pour une personne seule ou un couple résidant au Québec (revenus de
 
 - **Télécharger l'application** : onglet [Releases](https://github.com/pfaye0366/Decaisse/releases/latest).
   Elle ne s'active qu'avec le courriel et le code d'activation reçus par invitation.
-- **Obtenir un code d'activation** : écrivez à [philippe_faye@yahoo.fr](mailto:philippe_faye@yahoo.fr?subject=D%C3%A9caisse%20-%20demande%20de%20code%20d%27activation)
+- **Obtenir un code d'activation** : écrivez à [decaisse@alertrade.ca](mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20demande%20de%20code%20d%27activation)
   en indiquant le courriel avec lequel vous utiliserez l'application.
 - **Guide de l'abonné** (installation, utilisation, sources) : https://pfaye0366.github.io/Decaisse/guide/
 - `publication.json` : paramètres officiels (barèmes, cotisations, RRQ, PSV…) lus par l'application au
