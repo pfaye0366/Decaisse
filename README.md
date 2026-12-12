@@ -6,11 +6,11 @@
 (rentes, RRQ, PSV, retraits REER/FERR et CELI) et les impôts qui en découlent, et cherche le meilleur rythme
 de retrait pour une personne seule ou un couple résidant au Québec (revenus de France facultatifs).
 
+- **Site de Décaisse** : https://decaisse.alertrade.ca — présentation et demande d'accès.
 - **Télécharger l'application** : onglet [Releases](https://github.com/pfaye0366/Decaisse/releases/latest).
-  Elle ne s'active qu'avec le courriel et le code d'activation reçus par invitation.
-- **Obtenir un code d'activation** : écrivez à [decaisse@alertrade.ca](mailto:decaisse@alertrade.ca?subject=D%C3%A9caisse%20-%20demande%20de%20code%20d%27activation)
-  en indiquant le courriel avec lequel vous utiliserez l'application.
-- **Guide de l'abonné** (installation, utilisation, sources) : https://pfaye0366.github.io/Decaisse/guide/
+  Elle ne s'active qu'avec le courriel et le code d'activation reçus après une
+  [demande d'accès](https://decaisse.alertrade.ca/#acces).
+- **Guide de l'abonné** (installation, utilisation, sources) : https://decaisse.alertrade.ca/guide/
 - `publication.json` : paramètres officiels (barèmes, cotisations, RRQ, PSV…) lus par l'application au
   démarrage. Ce fichier est signé ; il ne contient aucun courriel ni aucune donnée personnelle.
 
