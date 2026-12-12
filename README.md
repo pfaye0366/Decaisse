@@ -7,9 +7,8 @@
 de retrait pour une personne seule ou un couple résidant au Québec (revenus de France facultatifs).
 
 - **Site de Décaisse** : https://decaisse.alertrade.ca — présentation et demande d'accès.
-- **Télécharger l'application** : onglet [Releases](https://github.com/pfaye0366/Decaisse/releases/latest).
-  Elle ne s'active qu'avec le courriel et le code d'activation reçus après une
-  [demande d'accès](https://decaisse.alertrade.ca/#acces).
+- **Obtenir l'application** : faites une [demande d'accès](https://decaisse.alertrade.ca/#acces) ; le lien de
+  téléchargement vous est envoyé avec votre code d'activation.
 - **Guide de l'abonné** (installation, utilisation, sources) : https://decaisse.alertrade.ca/guide/
 - `publication.json` : paramètres officiels (barèmes, cotisations, RRQ, PSV…) lus par l'application au
   démarrage. Ce fichier est signé ; il ne contient aucun courriel ni aucune donnée personnelle.

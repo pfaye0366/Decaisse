@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger Décaisse</title>
+<meta name="robots" content="noindex">   <!-- page donnée avec le code d'activation : pas dans les moteurs de recherche -->
+<link rel="icon" href="images/decaisse-icone.svg" type="image/svg+xml">
+<style>
+  :root{--vert:#1f5f4a;--vert-2:#2a7459;--vert-pale:#eaf3ef;--orange:#c8662a;--orange-pale:#fbf0e6;--encre:#1c2b26;--gris:#5b6b65;--ligne:#e3e8e5;--fond:#f7f9f8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--encre);line-height:1.65;background:#fff;-webkit-font-smoothing:antialiased}
+  .conteneur{max-width:880px;margin:0 auto;padding:0 28px}
+  header{border-bottom:1px solid var(--ligne)}
+  header .conteneur{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px}
+  .marque{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--vert)}
+  .marque img{height:38px;width:38px}
+  .marque b{font-size:22px;letter-spacing:-.02em}
+  .marque small{display:block;font-size:12px;color:#6b4423;margin-top:-3px}
+  header nav a{color:var(--gris);font-size:15px;margin-left:24px;text-decoration:none}
+  header nav a:hover{color:var(--vert)}
+  .haut{background:linear-gradient(180deg,var(--fond) 0%,#fff 100%);padding:64px 0 48px;text-align:center}
+  .surtitre{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+  h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;color:var(--vert);margin:10px 0 14px}
+  .haut p{color:var(--gris);font-size:18px;margin:0 auto 28px;max-width:620px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:10px;font-weight:600;font-size:17px;text-decoration:none;background:var(--vert);color:#fff}
+  .btn:hover{background:#174a39}
+  .details{margin-top:14px;font-size:14px;color:var(--gris)}
+  section{padding:48px 0}
+  h2{font-size:26px;letter-spacing:-.01em;margin:0 0 18px}
+  ol.etapes{list-style:none;counter-reset:e;padding:0;margin:0;display:grid;gap:16px}
+  ol.etapes li{counter-increment:e;position:relative;padding:20px 22px 20px 72px;border:1px solid var(--ligne);border-radius:12px}
+  ol.etapes li::before{content:counter(e);position:absolute;left:22px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.etapes b{display:block;margin-bottom:2px}
+  ol.etapes p{margin:0;color:var(--gris);font-size:15.5px}
+  .encadre{background:var(--vert-pale);border-radius:12px;padding:20px 24px;font-size:15.5px}
+  .encadre p{margin:0 0 6px}
+  .encadre p:last-child{margin:0}
+  .note{border-left:4px solid var(--orange);background:var(--orange-pale);border-radius:0 10px 10px 0;padding:16px 20px;font-size:15px;color:#5a2d0f}
+  a{color:var(--vert)}
+  footer{border-top:1px solid var(--ligne);padding:24px 0;color:var(--gris);font-size:14px}
+  footer a{color:var(--gris);margin-left:18px}
+  @media (max-width:700px){header nav a:not(:last-child){display:none}h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <a class="marque" href="./"><img src="images/decaisse-icone.svg" alt=""><span><b>Décaisse</b><small>Planifier ses retraits, sereinement</small></span></a>
+    <nav><a href="./">Accueil</a><a href="guide/" target="_blank" rel="noopener">Guide</a></nav>
+  </div>
+</header>
+
+<div class="haut">
+  <div class="conteneur">
+    <span class="surtitre">Téléchargement</span>
+    <h1>Télécharger Décaisse</h1>
+    <p>Pour Windows 10 ou 11. Aucune autre installation n'est nécessaire : tout est dans le fichier.</p>
+    <a class="btn" href="https://github.com/pfaye0366/Decaisse/releases/latest/download/Decaisse.zip">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Télécharger Décaisse
+    </a>
+    <div class="details"><span id="version">Dernière version</span> · fichier .zip d'environ 40 Mo</div>
+  </div>
+</div>
+
+<section>
+  <div class="conteneur">
+    <h2>Installer en quelques minutes</h2>
+    <ol class="etapes">
+      <li><b>Extrayez le fichier</b><p>Dans votre dossier Téléchargements, faites un clic droit sur <code>Decaisse.zip</code>, puis « Extraire tout… ». Choisissez par exemple votre dossier Documents. Ne lancez pas le programme depuis l'intérieur du .zip.</p></li>
+      <li><b>Lancez le programme</b><p>Ouvrez le dossier « Decaisse » et double-cliquez sur <code>Decaisse.exe</code>. Une fenêtre noire s'ouvre, puis votre navigateur : laissez la fenêtre noire ouverte pendant l'utilisation.</p></li>
+      <li><b>Si Windows affiche « Windows a protégé votre ordinateur »</b><p>Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Windows le fait pour les programmes peu répandus qui ne sont pas signés par un éditeur commercial ; Décaisse ne fait que des calculs sur votre ordinateur.</p></li>
+      <li><b>Activez votre accès</b><p>Au premier lancement, saisissez le courriel et le code d'activation reçus par courriel. Une connexion Internet est nécessaire cette fois-là.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="conteneur">
+    <div class="encadre">
+      <p><b>Pas encore de code d'activation ?</b> <a href="./#acces">Demandez votre accès</a> : nous vous répondrons par courriel.</p>
+      <p><b>Besoin d'aide ?</b> Le <a href="guide/#installation" target="_blank" rel="noopener">guide</a> détaille chaque étape, avec des captures d'écran. Vous pouvez aussi écrire à <a href="mailto:decaisse@alertrade.ca">decaisse@alertrade.ca</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="conteneur">
+    <div class="note">
+      <b>Mise à jour :</b> pour installer une nouvelle version, téléchargez-la ici et extrayez-la au même endroit que la précédente. Vos simulations, enregistrées dans vos Documents, sont conservées.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="conteneur">© 2026 Décaisse<a href="./">Accueil</a><a href="confidentialite.html">Politique de confidentialité</a><a href="mailto:decaisse@alertrade.ca">decaisse@alertrade.ca</a></div>
+</footer>
+
+<script>
+  // Numéro de la dernière version : lu dans la publication signée du site (même adresse, aucune donnée personnelle)
+  fetch("publication.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (p) {
+      var c = typeof p.contenu === "string" ? JSON.parse(p.contenu) : p.contenu;
+      if (c && c.version_app) document.getElementById("version").textContent = "Version " + c.version_app;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
