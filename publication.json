@@ -1,9 +1,9 @@
 {
  "contenu": {
   "format": 1,
-  "publie_le": "2026-12-11T08:31:02",
-  "version_app": "2026-09",
-  "lien_telechargement": "https://github.com/pfaye0366/Decaisse/releases/latest",
+  "publie_le": "2026-12-13T14:16:06",
+  "version_app": "2026-10",
+  "lien_telechargement": "https://decaisse.alertrade.ca/telecharger",
   "parametres": {
    "2026": {
     "_sources": [
@@ -138,5 +138,5 @@
    "ef8cc23ec5e96d777c36f7b5e6fe26e3bb321a5e816bcbff68179b15083de468"
   ]
  },
- "signature": "7FtXo52iijk/T7NR8gDAAXuDB561CJAVgafdZsQWByiPlZF/uRxYqFGhlHrJuKma1Q/8uJwj6StWzUNCyh4bAw=="
+ "signature": "VfsQT3f2t1rImLwhhPfvxoXUekYQHoArVHcUUInmKzc+rNhHxphOYqUDdNnrxRgZG1sySp7/+m16tGU/7vY2Ag=="
 }

@@ -152,7 +152,7 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-09 de l'application · guide mis à jour le 09/12/2026</p>
+  <p>Pour la version 2026-10 de l'application · guide mis à jour le 13/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
@@ -377,8 +377,8 @@ C'est en jouant sur ces sources, année après année, que Décaisse réduit vos
 
 <ol class="etapes">
   <li><strong>Téléchargez</strong> l'application à l'adresse indiquée dans votre invitation
-    (<a href="https://github.com/pfaye0366/Decaisse/releases/latest">https://github.com/pfaye0366/Decaisse/releases/latest</a>).
-    Sur cette page, sous « Assets », cliquez sur le fichier <code>Decaisse-….zip</code>.</li>
+    (<a href="https://decaisse.alertrade.ca/telecharger">https://decaisse.alertrade.ca/telecharger</a>).
+    Sur cette page, cliquez sur <em>Télécharger Décaisse</em> : le fichier <code>Decaisse.zip</code> arrive dans votre dossier Téléchargements.</li>
   <li><strong>Extrayez</strong> le fichier : dans le dossier Téléchargements, faites un clic droit sur le fichier .zip,
     puis <em>Extraire tout…</em>. Choisissez par exemple votre dossier Documents, puis <em>Extraire</em>.
     <figure class="moyenne"><img src="images/windows-extraire.png" alt="Menu Extraire tout de Windows"><figcaption>Clic droit sur le fichier .zip, puis « Extraire tout… ».</figcaption></figure>
@@ -453,7 +453,8 @@ juin 2027 avec une rente de son employeur. Martin, né en 1962, est déjà retra
     tout ce qui concerne vos scénarios enregistrés.</li>
   <li><strong>Exporter CSV</strong> : le tableau annuel, pour Excel. À côté, <strong>Rapport</strong> (rapport imprimable) et
     <strong>Assistant IA</strong> (texte de votre simulation à copier dans un assistant IA, voir la <a href="#assistant-ia">section 8</a>).</li>
-  <li><strong>Aide</strong> : ouvre ce guide.</li>
+  <li><strong>Aide</strong> : ouvre ce guide. À côté, <strong>Commentaires</strong> : signaler une anomalie, proposer une
+    amélioration ou poser une question (voir la <a href="#commentaires">section 13</a>).</li>
   <li><strong>Masquer les paramètres</strong> : agrandit les résultats.</li>
   <li><strong>Calculer</strong> : relance le calcul et l'optimisation.</li>
   <li>Le <strong>formulaire</strong> : votre situation, section par section.</li>
@@ -846,9 +847,12 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
 <ul>
   <li><strong>Vos données restent sur votre ordinateur.</strong> L'application fonctionne entièrement en local ; l'adresse
     <code>127.0.0.1</code> n'est accessible que depuis votre ordinateur.</li>
-  <li>La <strong>seule</strong> communication par Internet est le <strong>téléchargement</strong> du fichier des paramètres officiels
-    (<code>https://pfaye0366.github.io/Decaisse/publication.json</code>), à chaque démarrage. Comme pour toute page Web, le serveur qui l'héberge (GitHub) voit l'adresse IP de la connexion.</li>
-  <li>Rien n'est envoyé : ni vos simulations, ni votre courriel, ni votre code. L'activation se vérifie sur votre ordinateur, à partir d'une empreinte chiffrée.</li>
+  <li>À chaque démarrage, l'application <strong>télécharge</strong> le fichier des paramètres officiels
+    (<code>https://decaisse.alertrade.ca/publication.json</code>). Comme pour toute page Web, le serveur qui l'héberge (GitHub) voit l'adresse IP de la connexion.</li>
+  <li>Vos simulations ne sont jamais envoyées, ni votre code d'activation. L'activation se vérifie sur votre ordinateur, à partir d'une empreinte chiffrée.</li>
+  <li>La seule chose que l'application envoie est un <strong>commentaire</strong>, et seulement quand vous cliquez sur
+    <em>Envoyer</em> dans la fenêtre <strong>Commentaires</strong> : votre texte, votre courriel, le fichier que vous avez
+    choisi de joindre, le numéro de version et l'empreinte d'activation (voir la <a href="#commentaires">section 13</a>).</li>
   <li>Le bouton <strong>Assistant IA</strong> ne fait que préparer un texte. Si vous le collez dans un assistant en ligne, ce
     service reçoit vos montants (sans vos prénoms ni votre mois de naissance) : c'est votre choix, selon ses conditions
     d'utilisation.</li>
@@ -865,7 +869,7 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
     <tr><td>Votre antivirus bloque ou met en quarantaine le programme</td><td>Autorisez <code>Decaisse.exe</code> dans votre antivirus, ou demandez de l'aide à la personne qui vous a invité.</td></tr>
     <tr><td>Le navigateur ne s'ouvre pas</td><td>Ouvrez-le vous-même à l'adresse <code>http://127.0.0.1:8770</code>, tant que la fenêtre noire est ouverte.</td></tr>
     <tr><td>« Ce site est inaccessible » dans le navigateur</td><td>La fenêtre noire a été fermée : relancez <code>Decaisse.exe</code>.</td></tr>
-    <tr><td>La fenêtre noire se ferme aussitôt ou affiche une erreur</td><td>Le programme est peut-être déjà ouvert : fermez toutes ses fenêtres noires et relancez-le. Sinon, notez le message et transmettez-le.</td></tr>
+    <tr><td>La fenêtre noire se ferme aussitôt ou affiche une erreur</td><td>Le programme est peut-être déjà ouvert : fermez toutes ses fenêtres noires et relancez-le. Sinon, faites une capture du message et envoyez-la avec le bouton <strong>Commentaires</strong>.</td></tr>
     <tr><td>« Courriel ou code d'activation non reconnu »</td><td>Vérifiez le courriel et le code de votre invitation (le code a la forme <code>ABCD-2345</code>).</td></tr>
     <tr><td>« Impossible de joindre le serveur de publication »</td><td>Vérifiez votre connexion Internet, puis réessayez. La connexion n'est nécessaire qu'à l'activation.</td></tr>
     <tr><td>« Chemin d'accès trop long » pendant l'extraction</td><td>Extrayez dans un dossier au nom court, par exemple <code>C:\Decaisse</code> ou directement dans <code>Documents</code> (Windows limite la longueur des chemins).</td></tr>
@@ -875,6 +879,18 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
     <tr><td>Message rouge « À compléter »</td><td>Il indique l'information manquante ou incorrecte ; corrigez-la et le calcul repart.</td></tr>
   </tbody>
 </table></div>
+
+<h3 id="commentaires">Signaler un problème ou faire une suggestion</h3>
+<p>Le bouton <strong>Commentaires</strong>, en haut de l'écran, ouvre une fenêtre : choisissez le type (anomalie, suggestion,
+question, avis général) et la partie concernée, donnez un titre et décrivez ce que vous avez fait, ce qui s'est passé et ce que
+vous attendiez. Votre courriel est déjà rempli : c'est à cette adresse que nous vous répondrons.</p>
+<ul>
+  <li>Vous pouvez joindre <strong>un fichier</strong> : capture d'écran (PNG, JPG), PDF ou texte, 5 Mo au plus.</li>
+  <li><strong>Attention aux montants</strong> : une capture d'écran montre souvent vos revenus ou votre épargne. Recadrez-la ou
+    masquez ce que vous ne souhaitez pas partager. N'écrivez pas de montant dans le texte.</li>
+  <li>Une connexion Internet est nécessaire. Après l'envoi, un numéro (par exemple <code>RET-12</code>) confirme la réception ;
+    rappelez-le si vous nous écrivez à ce sujet.</li>
+</ul>
 
 <!-- ============================================================ -->
 <h2 id="limites">14. Limites du modèle</h2>
@@ -914,8 +930,10 @@ d'assurance maladie apparaissent à part dans la fiche annuelle et dans le table
 
 <h3>Services en ligne utilisés</h3>
 <ul>
-  <li><strong>GitHub Pages</strong> : hébergement du fichier signé des paramètres officiels (<code>https://pfaye0366.github.io/Decaisse/publication.json</code>), lu au démarrage.</li>
-  <li><strong>GitHub Releases</strong> : téléchargement de l'application (<a href="https://github.com/pfaye0366/Decaisse/releases/latest">https://github.com/pfaye0366/Decaisse/releases/latest</a>).</li>
+  <li><strong>Site de Décaisse</strong> (hébergé par GitHub Pages) : fichier signé des paramètres officiels (<code>https://decaisse.alertrade.ca/publication.json</code>), lu au démarrage.</li>
+  <li><strong>Téléchargement de l'application</strong> : page <a href="https://decaisse.alertrade.ca/telecharger">https://decaisse.alertrade.ca/telecharger</a> ; le fichier est hébergé par GitHub Releases.</li>
+  <li><strong>Commentaires</strong> (seulement quand vous en envoyez un) : service de Décaisse sur Cloudflare
+    (<code>api-decaisse.alertrade.ca</code>) ; le commentaire et son fichier sont conservés dans l'outil de suivi Notion.</li>
 </ul>
 <p>L'application n'utilise <strong>aucune autre API ni aucun autre service</strong> : pas de taux de change en ligne (vous le saisissez),
 pas de statistiques d'utilisation, pas de publicité.</p>
@@ -938,12 +956,12 @@ pas de statistiques d'utilisation, pas de publicité.</p>
   <dt>Fractionnement du revenu de pension</dt><dd>Transfert fiscal, entre conjoints, d'une partie (jusqu'à 50 %) des revenus de pension admissibles, pour réduire l'impôt du couple.</dd>
   <dt>Rente temporaire (prestation de raccordement)</dt><dd>Supplément versé par certains régimes d'employeur entre la retraite et 65 ans environ.</dd>
   <dt>FSS — Fonds des services de santé</dt><dd>Cotisation québécoise payée par les particuliers sur certains revenus autres que d'emploi.</dd>
-  <dt>Impôt latent</dt><dd>Impôt qui sera dû un jour sur une somme encore à l'abri (par exemple le solde d'un FERR).</dd>
+  <dt>Impôt latent</dt><dd>Impôt qui sera dû un jour sur une somme dont l'impôt est seulement reporté (par exemple le solde d'un FERR).</dd>
   <dt>Dollars de 2026 / dollars courants</dt><dd>Les dollars de 2026 retirent l'effet de l'inflation pour comparer des années différentes ; les dollars courants sont les montants réellement versés l'année indiquée.</dd>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-09 · guide mis à jour le 09/12/2026.</p>
+  <p>Décaisse — version 2026-10 · guide mis à jour le 13/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
