@@ -152,7 +152,7 @@
     <img class="logo" src="images/decaisse-logo.png" alt="Décaisse — Planifier ses retraits, sereinement">
   </picture>
   <h1>Guide de l'abonné</h1>
-  <p>Pour la version 2026-10 de l'application · guide mis à jour le 13/12/2026</p>
+  <p>Pour la version 2026-11 de l'application · guide mis à jour le 16/12/2026</p>
 </header>
 
 <!-- ============================================================ -->
@@ -488,7 +488,17 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <h3>Horizon et objectif de revenu net</h3>
 <figure class="moyenne"><img src="images/f-horizon.png" alt="Section Horizon et objectif de revenu net"></figure>
 <ul>
-  <li><strong>Première et dernière année du plan</strong> : la période projetée (par exemple jusqu'à vos 90 ou 95 ans).</li>
+  <li><strong>Première année du plan</strong> : la première année de retraite, calculée par l'application (elle ne se saisit pas).
+    Le plan ne sert pas à budgéter la vie active : il commence quand le décaissement commence.
+    <ul>
+      <li>Si vous travaillez encore tous les deux : l'année du <strong>premier départ</strong> à la retraite, toutes options de départ
+        confondues (les options comparées partent ainsi des mêmes soldes).</li>
+      <li>Si l'un de vous est <em>déjà retraité(e)</em> : l'<strong>année suivant l'année en cours</strong>, avec les soldes de fin
+        d'année.</li>
+      <li>Elle est recalculée quand vous modifiez une date de départ. Un scénario enregistré dont l'année est dépassée (par exemple
+        rouvert l'année suivante) est signalé : mettez à jour vos soldes, puis cliquez sur <em>Commencer en …</em>.</li>
+    </ul></li>
+  <li><strong>Dernière année du plan</strong> : la fin de la période projetée (par exemple vos 90 ou 95 ans).</li>
   <li><strong>Objectif de revenu net exprimé</strong> : en pourcentage de votre revenu net actuel, ou directement en montant annuel visé.</li>
   <li><strong>En % du revenu net actuel</strong> :
     <ul>
@@ -552,7 +562,10 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <h3>REER / FERR et CELI</h3>
 <figure class="moyenne"><img src="images/f-reer.png" alt="Section REER / FERR et CELI"></figure>
 <ul>
-  <li><strong>Solde REER ou FERR au 31 décembre</strong> de l'année précédant le plan, et la <strong>cotisation annuelle</strong> jusqu'au départ.</li>
+  <li><strong>Solde REER ou FERR au 31 décembre</strong> de l'année précédant le plan (la veille de la retraite), et la
+    <strong>cotisation annuelle</strong> jusqu'au départ. Si votre retraite est dans plusieurs années, ce solde est une prévision :
+    le bouton <em>Estimer…</em> le calcule à partir de votre solde actuel, des cotisations prévues d'ici là et du rendement.
+    La cotisation annuelle du formulaire ne sert qu'à la personne qui travaille encore pendant le plan.</li>
   <li><strong>Conversion en FERR</strong> : l'année de conversion ; vide = l'année de vos 65 ans (la loi l'impose au plus tard à 71 ans).
     Après la conversion, le retrait minimum légal est appliqué chaque année.</li>
   <li><strong>Vous décaissez déjà votre FERR ?</strong> Indiquez le solde du FERR au 31 décembre, une cotisation de 0 et l'année où
@@ -574,8 +587,20 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
         automatiquement ; avec l'option « Retraits REER/FERR modifiables par personne », le retrait d'une personne
         saisi dans le tableau remplace, pour cette année, le montant indiqué ici.</li>
     </ul></li>
-  <li><strong>CELI au 31 décembre</strong>.</li>
+  <li><strong>Solde CELI au 31 décembre</strong> de l'année précédant le plan, avec la même aide <em>Estimer…</em>.</li>
 </ul>
+<div class="encadre note"><p><strong>Exemple : un couple qui part à la retraite en 2028 et en 2036</strong> (saisie faite en décembre 2026).</p>
+  <ul>
+    <li>Alex part en juillet 2028 (date de retraite <strong>2028-07</strong>), Sam en janvier 2036 (<strong>2036-01</strong>).
+      Le plan commence en <strong>2028</strong> : les soldes à saisir sont ceux prévus au <strong>31/12/2027</strong>.</li>
+    <li>CELI d'Alex : 45 000 $ au 31/12/2026 et 7 000 $ cotisés en 2027, rendement 5 %. <em>Estimer…</em> donne
+      (45 000 + 7 000) × 1,05 = <strong>54 600 $</strong>. Même calcul pour les REER et le CELI de Sam.</li>
+    <li>Droits CELI : 10 000 $ inutilisés fin 2026, 14 000 $ de nouveaux droits en 2027 (deux personnes), 14 000 $ cotisés :
+      <strong>10 000 $</strong> au 1/1/2028.</li>
+    <li>De 2028 à 2035, Sam travaille encore : indiquez son salaire et sa cotisation REER annuelle jusqu'au départ. Le surplus du
+      ménage au-delà de la cible va automatiquement au CELI, dans la limite des droits, puis au compte non enregistré.</li>
+    <li>Les soldes au 31/12/2027 sont des estimations : remplacez-les par vos relevés en janvier 2028.</li>
+  </ul></div>
 
 <h3>RRQ (Régime de rentes du Québec)</h3>
 <figure class="moyenne"><img src="images/f-rrq.png" alt="Section RRQ"></figure>
@@ -605,7 +630,9 @@ l'application les indexe ensuite selon l'inflation choisie.</p>
 <ul>
   <li><strong>Placer les surplus au CELI</strong> : les années où vos revenus nets dépassent la cible, le surplus est placé au CELI
     (dans la limite des droits), puis dans un compte non enregistré.</li>
-  <li><strong>Droits CELI inutilisés</strong> au 1<sup>er</sup> janvier de la première année, et les <strong>nouveaux droits</strong> annuels par personne.</li>
+  <li><strong>Droits CELI inutilisés</strong> au 1<sup>er</sup> janvier de la première année, et les <strong>nouveaux droits</strong> annuels par personne.
+    Le bouton <em>Estimer…</em> part de vos droits inutilisés à la fin de l'année en cours (Mon dossier de l'ARC, moins les cotisations
+    de l'année) et ajoute les nouveaux droits, moins les cotisations prévues, jusqu'à la veille de la retraite.</li>
   <li><strong>Personnes cotisant au CELI</strong> : 1 ou 2.</li>
 </ul>
 
@@ -693,7 +720,7 @@ cette seule saisie. Le retrait minimum du FERR reste toujours appliqué.</p>
   <li>Le <strong>retrait REER/FERR</strong> saisi est le total du couple, réparti automatiquement entre les deux personnes.
     Pour fixer le retrait d'une seule personne, cochez <em>Retraits REER/FERR modifiables par personne</em> : les colonnes
     « dont … » deviennent modifiables et le total devient calculé ; le retrait de l'autre personne reste optimisé (minimums et soldes respectés). Pour une même année, saisir le total efface les saisies par personne, et inversement.</li>
-  <li>Les <strong>soldes de fin d'année</strong> saisis remplacent la projection (le solde REER/FERR est réparti entre les personnes au prorata). Pour recaler le plan sur vos relevés réels, mettez plutôt à jour le solde au 31 décembre de chaque personne dans le formulaire et avancez la première année du plan.</li>
+  <li>Les <strong>soldes de fin d'année</strong> saisis remplacent la projection (le solde REER/FERR est réparti entre les personnes au prorata). Pour recaler le plan sur vos relevés réels, mettez plutôt à jour le solde au 31 décembre de chaque personne dans le formulaire : l'application propose alors de commencer le plan l'année suivante.</li>
   <li>Une saisie de <strong>placement</strong> (CELI ou non enregistré) peut seulement <strong>réduire</strong> le placement calculé :
     le montant non placé s'ajoute aux dépenses de l'année, et le placement reste limité au surplus de l'année.</li>
   <li>Si un montant saisi ne peut être appliqué tel quel (minimum obligatoire du FERR, solde ou surplus insuffisant), la cellule
@@ -957,11 +984,11 @@ pas de statistiques d'utilisation, pas de publicité.</p>
   <dt>Rente temporaire (prestation de raccordement)</dt><dd>Supplément versé par certains régimes d'employeur entre la retraite et 65 ans environ.</dd>
   <dt>FSS — Fonds des services de santé</dt><dd>Cotisation québécoise payée par les particuliers sur certains revenus autres que d'emploi.</dd>
   <dt>Impôt latent</dt><dd>Impôt qui sera dû un jour sur une somme dont l'impôt est seulement reporté (par exemple le solde d'un FERR).</dd>
-  <dt>Dollars de 2026 / dollars courants</dt><dd>Les dollars de 2026 retirent l'effet de l'inflation pour comparer des années différentes ; les dollars courants sont les montants réellement versés l'année indiquée.</dd>
+  <dt>Dollars d'aujourd'hui et dollars de chaque année</dt><dd>Les dollars de 2026 retirent l'effet de l'inflation pour comparer des années différentes ; les dollars courants sont les montants réellement versés l'année indiquée.</dd>
 </dl>
 
 <footer>
-  <p>Décaisse — version 2026-10 · guide mis à jour le 13/12/2026.</p>
+  <p>Décaisse — version 2026-11 · guide mis à jour le 16/12/2026.</p>
   <p>Estimation seulement : à discuter avec votre planificateur financier avant toute décision.</p>
 </footer>
 </main>
