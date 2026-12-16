@@ -1,7 +1,7 @@
 {
  "contenu": {
   "format": 1,
-  "publie_le": "2026-12-16T14:51:25",
+  "publie_le": "2026-12-16T18:59:50",
   "version_app": "2026-11",
   "lien_telechargement": "https://decaisse.alertrade.ca/telecharger",
   "parametres": {
@@ -134,10 +134,11 @@
   "utilisateurs": [
    "2ef835b3e7be181b04e56073479a5b6e70ad33aaf0683dc956f1911cc8244326",
    "75fed4f5d188443b6df0ddbe445dcd3dc1f4a2a6ae60dd25ebb5d8d476e0bec2",
+   "8be9ba1b3ffb92e56fa37fc316594e4fbc09fc9714bb77509f62a506353db45e",
    "9b3cb687bca17bb62728fb419c9149becf6fda1cef3d245a0bb2c2275ce6148d",
    "d0e38af3916a60522bda30c7e8701c1190d84c807a47bdb31355e61108586293",
    "ef8cc23ec5e96d777c36f7b5e6fe26e3bb321a5e816bcbff68179b15083de468"
   ]
  },
- "signature": "87RV6By8wW3i0YEc+wFO8GvQeu7YjpxXnM/M9GBfxHFLAcu3tdQPfYbwtMyyLFSNF/+YhK7Wm6YEPqg2BeOABg=="
+ "signature": "mkI3eqm8I+3EU3K6p9EfQWxDXTuBW++uavQi/JQWO96NGIEQxh4+apCdSEBaSjUPCEBrkBUM9FYxljKPDqGiDQ=="
 }
